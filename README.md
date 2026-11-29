@@ -39,7 +39,7 @@ repo ──► baseline ×3 (keep stable passing tests, drop flaky)
 
 Each task folder `out/tasks/<instance_id>/` contains `problem.md`, `broken.patch` (applied to HEAD to set up the task), `solution.patch` (reference) and `task.json`.
 
-`tasks.jsonl` fields: `instance_id, repo, base_commit, problem_statement, broken_patch, patch, FAIL_TO_PASS, PASS_TO_PASS, kind, file, symbol, hint_level, difficulty, fingerprint`, and more.
+`tasks.jsonl` fields: `instance_id, repo, repo_name, base_commit, problem_statement, broken_patch, patch, FAIL_TO_PASS, PASS_TO_PASS, kind, file, symbol, difficulty, meta` (hint level, operator, source commit…), `license, generator, seed`.
 
 **Difficulty** is a heuristic tier (easy/medium/hard) built from patch size, files touched, F2P count, cyclomatic complexity and hint level. It has **not yet been calibrated against an LLM solver.** That calibration is on the roadmap and needs model API access.
 
@@ -69,18 +69,19 @@ Showcase run (seed 7), committed as `docs/data/`:
 | toolz | `451af60d` | 187 | 31 | 23 |
 | itsdangerous | `672971d6` | 297 | 32 | 18 |
 | slugify | `061663ba` | 140 | 33 | 18 |
-| humanize | `74f1c4ab` | 747 | 6 | 6 |
-| **total** | | | **148** | **103** |
+| humanize | `74f1c4ab` | 747 | 31 | 24 |
+| **total** | | | **173** | **121** |
 
-Rejections: too_destructive (>50% of suite fails): 16; no_failing_test (equivalent or untested change): 16; underspecified (no docstring, examples or class context): 9; breaks_import_or_collection: 3; duplicate_behaviour: 1.
+Rejections: no_failing_test (equivalent or untested change): 22; too_destructive (>50% of suite fails): 16; underspecified (no docstring, examples or class context): 10; breaks_import_or_collection: 3; duplicate_behaviour: 1.
 
-Grader self-check: reference patch resolved **103/103** tasks; empty patch resolved **0/103**.
-Mix: {'removal': 34, 'mutation': 49, 'history': 20} by strategy; hint levels {'function': 51, 'none': 17, 'file': 35}; heuristic tiers {'medium': 56, 'easy': 28, 'hard': 19}; 87 distinct functions in 29 files; mean pairwise issue-text Jaccard 0.261.
+Grader self-check: reference patch resolved **121/121** tasks; empty patch resolved **0/121**.
+Mix: {'removal': 42, 'mutation': 59, 'history': 20} by strategy; hint levels {'function': 64, 'none': 16, 'file': 41}; heuristic tiers {'medium': 66, 'easy': 35, 'hard': 20}; 99 distinct functions in 30 files; mean pairwise issue-text Jaccard 0.254.
+Reproducibility: re-minting tinyshop, toolz, slugify with the same seed gave 57/57 identical task fingerprints.
 <!-- /RESULTS -->
 
 ## Reproducibility
 
-Minting is deterministic for a fixed seed, pinned target commits and the same Python and dependency versions. Every task carries a sha256 `fingerprint` over its id, patch, statement and F2P set. The dashboard reports the result of re-minting with the same seed and comparing fingerprints.
+Minting is deterministic for a fixed seed, pinned target commits and the same Python and dependency versions. `run.json` carries a sha256 fingerprint over every task's id, patch, statement and F2P set. The dashboard reports a same-seed re-mint compared task by task.
 
 ## Limitations (honest list)
 

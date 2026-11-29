@@ -29,7 +29,7 @@ Promise.all([fetch("data/summary.json").then(r => r.json()), fetch("data/tasks.j
     [m.n_tasks, "validated tasks"], [run.targets.length, "repositories"], [gen, "candidates put through the gates"],
     [sc ? `${sc.reference_resolved}/${sc.n}` : "–", "reference solutions resolve"], [sc ? `${sc.null_resolved}/${sc.n}` : "–", "no-op patches resolve (must be 0)"]
   ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
-  $("#fingerprint").textContent = `seed ${run.seed} · fingerprint ${run.fingerprint.slice(0, 16)} · ${run.wall_seconds}s wall time${S.reproducibility ? " · " + S.reproducibility : ""}`;
+  $("#fingerprint").textContent = `seed ${run.seed} · fingerprint ${run.fingerprint.slice(0, 16)} · ${run.wall_seconds}s wall time${S.reproducibility ? ` · same-seed re-mint: ${S.reproducibility.identical}/${S.reproducibility.compared} tasks identical (${S.reproducibility.targets.join(", ")})` : ""}`;
   $("#funnel").innerHTML = `<table><thead><tr><th>Repository</th><th>Base commit</th><th class="num">Stable tests</th><th class="num">Candidates tried</th><th class="num">Accepted</th><th>Rejected because</th></tr></thead><tbody>${run.targets.map(t => {
     const g = t.gates; const tried = Object.entries(g.generated).filter(([k]) => k.endsWith("_validated_attempts")).reduce((x, [, v]) => x + v, 0);
     const acc = Object.values(g.accepted).reduce((a, b) => a + b, 0);
