@@ -1,0 +1,6 @@
+name: tinyshop
+dir: tinyshop
+url: examples/make_tinyshop.py (demo repo built by RepoMint)
+license: MIT
+packages: [tinyshop]
+test_paths: [tests]

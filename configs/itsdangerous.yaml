@@ -1,0 +1,6 @@
+name: itsdangerous
+dir: itsdangerous
+url: https://github.com/pallets/itsdangerous
+license: BSD-3-Clause
+packages: [src/itsdangerous]
+test_paths: [tests]

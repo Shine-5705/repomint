@@ -1,0 +1,7 @@
+name: toolz
+dir: toolz
+url: https://github.com/pytoolz/toolz
+license: BSD-3-Clause
+packages: [toolz]
+test_paths: [toolz/tests]
+test_args: [toolz/tests]

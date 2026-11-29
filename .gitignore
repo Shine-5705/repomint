@@ -1,0 +1,6 @@
+.venv/
+targets/
+out*/
+__pycache__/
+*.egg-info/
+.coverage

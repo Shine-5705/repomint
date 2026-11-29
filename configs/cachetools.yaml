@@ -1,0 +1,6 @@
+name: cachetools
+dir: cachetools
+url: https://github.com/tkem/cachetools
+license: MIT
+packages: [src/cachetools]
+test_paths: [tests]

@@ -1,0 +1,264 @@
+{
+ "run": {
+  "seed": 7,
+  "targets": [
+   {
+    "target": "tinyshop",
+    "repo": "examples/make_tinyshop.py (demo repo built by RepoMint)",
+    "base_commit": "ec1625a438462021c2c54309718dafb05ecc8531",
+    "stable_passing_tests": 14,
+    "flaky_tests": [],
+    "suite_seconds": 0.36,
+    "gates": {
+     "generated": {
+      "removal": 5,
+      "removal_validated_attempts": 5,
+      "mutation": 14,
+      "mutation_validated_attempts": 14,
+      "history": 3,
+      "history_validated_attempts": 3
+     },
+     "rejected": {
+      "too_destructive (>50% of suite fails)": 2,
+      "no_failing_test (equivalent or untested change)": 3,
+      "duplicate_behaviour": 1
+     },
+     "accepted": {
+      "removal": 4,
+      "mutation": 9,
+      "history": 3
+     }
+    },
+    "timings_s": {
+     "baseline": 1.1,
+     "coverage_map": 0.7,
+     "validate_removal": 7.0,
+     "validate_mutation": 16.5,
+     "validate_history": 4.3
+    }
+   },
+   {
+    "target": "cachetools",
+    "repo": "https://github.com/tkem/cachetools",
+    "base_commit": "321a3b6bbece97b4b40ac92e72267067aad474d3",
+    "stable_passing_tests": 480,
+    "flaky_tests": [],
+    "suite_seconds": 0.7,
+    "gates": {
+     "generated": {
+      "removal": 47,
+      "removal_validated_attempts": 9,
+      "mutation": 115,
+      "mutation_validated_attempts": 10,
+      "history": 5,
+      "history_validated_attempts": 5
+     },
+     "rejected": {
+      "underspecified (no docstring, examples or class context)": 1,
+      "no_failing_test (equivalent or untested change)": 1
+     },
+     "accepted": {
+      "removal": 8,
+      "mutation": 10,
+      "history": 4
+     }
+    },
+    "timings_s": {
+     "baseline": 2.1,
+     "coverage_map": 2.5,
+     "validate_removal": 147.7,
+     "validate_mutation": 207.2,
+     "validate_history": 90.3
+    }
+   },
+   {
+    "target": "toolz",
+    "repo": "https://github.com/pytoolz/toolz",
+    "base_commit": "451af60dec590a6010e2babdbf391ea8f815122f",
+    "stable_passing_tests": 187,
+    "flaky_tests": [],
+    "suite_seconds": 0.3,
+    "gates": {
+     "generated": {
+      "removal": 76,
+      "removal_validated_attempts": 10,
+      "mutation": 120,
+      "mutation_validated_attempts": 11,
+      "history": 10,
+      "history_validated_attempts": 10
+     },
+     "rejected": {
+      "underspecified (no docstring, examples or class context)": 2,
+      "breaks_import_or_collection": 1,
+      "no_failing_test (equivalent or untested change)": 5
+     },
+     "accepted": {
+      "removal": 8,
+      "mutation": 10,
+      "history": 5
+     }
+    },
+    "timings_s": {
+     "baseline": 0.9,
+     "coverage_map": 0.9,
+     "validate_removal": 16.5,
+     "validate_mutation": 13.5,
+     "validate_history": 8.0
+    }
+   },
+   {
+    "target": "itsdangerous",
+    "repo": "https://github.com/pallets/itsdangerous",
+    "base_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "stable_passing_tests": 297,
+    "flaky_tests": [],
+    "suite_seconds": 0.69,
+    "gates": {
+     "generated": {
+      "removal": 21,
+      "removal_validated_attempts": 13,
+      "mutation": 29,
+      "mutation_validated_attempts": 17,
+      "history": 2,
+      "history_validated_attempts": 2
+     },
+     "rejected": {
+      "too_destructive (>50% of suite fails)": 10,
+      "no_failing_test (equivalent or untested change)": 3,
+      "breaks_import_or_collection": 1
+     },
+     "accepted": {
+      "removal": 8,
+      "mutation": 10
+     }
+    },
+    "timings_s": {
+     "baseline": 2.1,
+     "coverage_map": 1.6,
+     "validate_removal": 60.9,
+     "validate_mutation": 67.2,
+     "validate_history": 1.0
+    }
+   },
+   {
+    "target": "slugify",
+    "repo": "https://github.com/un33k/python-slugify",
+    "base_commit": "061663bad46b2b2f765a7f46c9a3fb8e3bddf288",
+    "stable_passing_tests": 140,
+    "flaky_tests": [],
+    "suite_seconds": 0.89,
+    "gates": {
+     "generated": {
+      "removal": 16,
+      "removal_validated_attempts": 16,
+      "mutation": 31,
+      "mutation_validated_attempts": 11,
+      "history": 6,
+      "history_validated_attempts": 6
+     },
+     "rejected": {
+      "too_destructive (>50% of suite fails)": 4,
+      "underspecified (no docstring, examples or class context)": 6,
+      "breaks_import_or_collection": 1,
+      "no_failing_test (equivalent or untested change)": 4
+     },
+     "accepted": {
+      "removal": 6,
+      "mutation": 10,
+      "history": 2
+     }
+    },
+    "timings_s": {
+     "baseline": 2.7,
+     "coverage_map": 1.8,
+     "validate_removal": 63.4,
+     "validate_mutation": 27.4,
+     "validate_history": 8.8
+    }
+   },
+   {
+    "target": "humanize",
+    "repo": "https://github.com/python-humanize/humanize",
+    "base_commit": "74f1c4ab64388a8e3449b7004f2b4c9b30f61e6d",
+    "stable_passing_tests": 747,
+    "flaky_tests": [],
+    "suite_seconds": 4.73,
+    "gates": {
+     "generated": {
+      "removal": 0,
+      "removal_validated_attempts": 0,
+      "mutation": 0,
+      "mutation_validated_attempts": 0,
+      "history": 15,
+      "history_validated_attempts": 6
+     },
+     "rejected": {},
+     "accepted": {
+      "history": 6
+     }
+    },
+    "timings_s": {
+     "baseline": 14.2,
+     "coverage_map": 24.7,
+     "validate_removal": 0.0,
+     "validate_mutation": 0.0,
+     "validate_history": 88.7
+    }
+   }
+  ],
+  "n_tasks": 103,
+  "fingerprint": "ed57faccb6812869c78c6b72ae03b8c0c06ea4767444fa8664e409d0d007e193",
+  "wall_seconds": 887.1
+ },
+ "metrics": {
+  "n_tasks": 103,
+  "by_kind": {
+   "removal": 34,
+   "mutation": 49,
+   "history": 20
+  },
+  "by_repo": {
+   "tinyshop": 16,
+   "cachetools": 22,
+   "toolz": 23,
+   "itsdangerous": 18,
+   "slugify": 18,
+   "humanize": 6
+  },
+  "by_tier": {
+   "medium": 56,
+   "easy": 28,
+   "hard": 19
+  },
+  "by_hint_level": {
+   "function": 51,
+   "none": 17,
+   "file": 35
+  },
+  "mutation_operators": {
+   "compare": 26,
+   "binop": 7,
+   "off-by-one": 10,
+   "boolop": 4,
+   "drop-not": 2
+  },
+  "unique_symbols": 87,
+  "unique_files": 29,
+  "entropy_bits": {
+   "kind": 1.497,
+   "repo": 2.494,
+   "tier": 1.439,
+   "operator": 1.838
+  },
+  "statement_jaccard_mean": 0.261,
+  "patch_lines_median": 3,
+  "patch_lines_max": 72,
+  "fail_to_pass_median": 4,
+  "fail_to_pass_max": 142
+ },
+ "selfcheck": {
+  "n": 103,
+  "reference_resolved": 103,
+  "null_resolved": 0
+ }
+}

@@ -1,0 +1,6 @@
+name: slugify
+dir: python-slugify
+url: https://github.com/un33k/python-slugify
+license: MIT
+packages: [slugify]
+test_paths: [tests]
