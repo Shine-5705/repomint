@@ -20,13 +20,18 @@ def build_line_map(t: Target) -> dict[str, dict[int, set[str]]]:
         env = dict(os.environ, COVERAGE_FILE=str(data), PYTHONDONTWRITEBYTECODE="1")
         env["PYTHONPATH"] = str(PLUGIN_DIR) + os.pathsep + env.get("PYTHONPATH", "")
         env.pop("VIRTUAL_ENV", None)
-        cov_args = []
+        # Use our own coverage config: project configs (e.g. core = "sysmon") can disable dynamic contexts.
+        rc = Path(td) / "coveragerc"
+        rc.write_text("[run]\ncore = ctrace\n")
+        env["COVERAGE_CORE"] = "ctrace"
+        env["COVERAGE_RCFILE"] = str(rc)
+        cov_args = [f"--cov-config={rc}"]
         for pkg in t.packages:
             cov_args.append(f"--cov={t.path / pkg}")
         cmd = [t.python, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--no-header", "-o", "addopts=",
                *cov_args, "--cov-context=test", "--cov-report=", *t.test_args]
         subprocess.run(cmd, cwd=t.path, env=env, capture_output=True, text=True, timeout=t.timeout * 3)
-        subprocess.run([t.python, "-m", "coverage", "json", "--show-contexts", "-o", str(cov_json)],
+        subprocess.run([t.python, "-m", "coverage", "json", "--show-contexts", f"--rcfile={rc}", "-o", str(cov_json)],
                        cwd=t.path, env=env, capture_output=True, text=True, check=True)
         raw = json.loads(cov_json.read_text())
     out: dict[str, dict[int, set[str]]] = {}
