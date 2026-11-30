@@ -1,0 +1,13 @@
+[
+ "test_feature.py::test_alias_case_insensitive_choice",
+ "test_feature.py::test_alias_clashing_with_choice_rejected",
+ "test_feature.py::test_alias_ignores_token_normalize",
+ "test_feature.py::test_alias_resolves[dev-development]",
+ "test_feature.py::test_alias_resolves[prod-production]",
+ "test_feature.py::test_alias_resolves[production-production]",
+ "test_feature.py::test_aliases_attribute",
+ "test_feature.py::test_choice_wins_and_non_alias_fails",
+ "test_feature.py::test_completion",
+ "test_feature.py::test_error_and_help_unchanged",
+ "test_feature.py::test_unknown_target_rejected"
+]

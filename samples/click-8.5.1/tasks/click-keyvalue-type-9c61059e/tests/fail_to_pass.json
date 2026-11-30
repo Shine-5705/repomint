@@ -1,0 +1,18 @@
+[
+ "test_feature.py::test_cli_error_exit_code",
+ "test_feature.py::test_cli_multiple",
+ "test_feature.py::test_invalid_pairs[2fast=1-is not a valid key.]",
+ "test_feature.py::test_invalid_pairs[=v-has an empty key.]",
+ "test_feature.py::test_invalid_pairs[Region=EU-Invalid value for key]",
+ "test_feature.py::test_invalid_pairs[a=b=c-Invalid value for key]",
+ "test_feature.py::test_invalid_pairs[k=-has no value.]",
+ "test_feature.py::test_invalid_pairs[name=demo-Invalid value for key]",
+ "test_feature.py::test_invalid_pairs[novalue-is not a KEY=VALUE pair.]",
+ "test_feature.py::test_invalid_pairs[url=http://x/?a=b-Invalid value for key]",
+ "test_feature.py::test_invalid_pairs[x=abc-Invalid value for key]",
+ "test_feature.py::test_metavar_in_help",
+ "test_feature.py::test_tuple_passthrough_and_name",
+ "test_feature.py::test_valid_pairs[ pad = 7 -expected1]",
+ "test_feature.py::test_valid_pairs[n=42-expected0]",
+ "test_feature.py::test_valid_pairs[x=1.5-expected2]"
+]

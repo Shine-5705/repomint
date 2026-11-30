@@ -1,0 +1,52 @@
+schema_version = "1.4"
+artifacts = [{ source = "/app/src" }]
+
+[task]
+name = "repomint/click-command-abbreviations-239345b5"
+version = "1.0.0"
+description = "Allow unique-prefix abbreviations of subcommands"
+authors = [{ name = "RepoMint (generated)" }]
+keywords = ["feature-development", "click", "python", "dispatch: subcommand resolution"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+repo_license = "BSD-3-Clause"
+task_license = "BSD-3-Clause"
+generator = "RepoMint feature factory"
+generator_version = "0.2.0"
+blueprint = "command-abbreviations"
+variant = "min2-caseless-hidden-excluded"
+family = "dispatch: subcommand resolution"
+seed = 7
+difficulty = "hard"
+category = "software_engineering"
+tags = ["feature", "python", "cli"]
+fail_to_pass_count = 13
+pass_to_pass_count = 2410
+
+[metadata.variant_axes]
+min_prefix = 2
+hidden_commands_abbreviable = false
+case_insensitive_prefix = true
+
+[verifier]
+timeout_sec = 900.0
+# The verifier runs in a fresh container built from the same Dockerfile; only the solver's changes
+# to /app/src are carried over, so edits to the repository's own tests cannot affect grading.
+environment_mode = "separate"
+# Grading never needs the network.
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 3600.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 900.0
+network_mode = "public"
+os = "linux"
+cpus = 1
+memory_mb = 2048

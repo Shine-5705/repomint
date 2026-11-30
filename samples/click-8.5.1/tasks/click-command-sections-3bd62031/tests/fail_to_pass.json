@@ -1,0 +1,10 @@
+[
+ "test_feature.py::test_commands_listed_under_their_section",
+ "test_feature.py::test_heading_order",
+ "test_feature.py::test_hidden_section_not_shown",
+ "test_feature.py::test_no_sections_unchanged",
+ "test_feature.py::test_only_one_section_and_default",
+ "test_feature.py::test_section_attribute",
+ "test_feature.py::test_short_help_kept",
+ "test_feature.py::test_unsectioned_heading"
+]

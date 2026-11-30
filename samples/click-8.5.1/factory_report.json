@@ -56,7 +56,7 @@
    "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]"
   ],
   "skipped_or_other": 0,
-  "suite_seconds": 3.81
+  "suite_seconds": 3.92
  },
  "tasks": [
   {
@@ -99,6 +99,38 @@
        "line": 575,
        "op": "return-none"
       }
+     ],
+     "mutant_rewards": [
+      0.963,
+      0.8519,
+      0.8889,
+      0.8148,
+      0.8519,
+      0.8889,
+      0.8148,
+      0.8519,
+      0.037,
+      0.9259,
+      0.4815,
+      0.0741,
+      0.963,
+      0.5185,
+      0.5185,
+      0.3333,
+      0.9259,
+      0.4815,
+      0.2593,
+      0.8148,
+      0.3704,
+      0.3704,
+      0.8148,
+      0.5556,
+      0.4815,
+      0.963,
+      0.9259,
+      0.6296,
+      0.5185,
+      1.0
      ]
     },
     "expected_reward_nop": 0.0,
@@ -156,12 +188,44 @@
        "line": 580,
        "op": "return-none"
       }
+     ],
+     "mutant_rewards": [
+      0.9655,
+      0.9655,
+      0.931,
+      0.931,
+      0.8621,
+      0.931,
+      0.8621,
+      0.0345,
+      0.931,
+      0.5517,
+      0.6207,
+      0.6207,
+      0.4828,
+      0.9655,
+      0.5862,
+      0.2759,
+      0.8621,
+      0.5862,
+      0.6552,
+      0.931,
+      0.4828,
+      0.4828,
+      0.7931,
+      0.6897,
+      0.6897,
+      1.0,
+      1.0,
+      0.7586,
+      0.6897,
+      1.0
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 17.2
+   "seconds": 16.7
   },
   {
    "task_id": "click-duration-type-d069d941",
@@ -208,12 +272,44 @@
        "line": 583,
        "op": "return-none"
       }
+     ],
+     "mutant_rewards": [
+      0.9643,
+      0.8929,
+      0.8571,
+      0.8214,
+      0.9286,
+      0.9286,
+      0.8214,
+      0.8571,
+      0.9643,
+      0.9286,
+      0.3929,
+      0.9643,
+      0.9643,
+      0.4286,
+      0.25,
+      0.9286,
+      0.3929,
+      0.25,
+      0.8214,
+      0.3571,
+      0.8929,
+      0.4643,
+      0.3929,
+      0.9643,
+      0.9286,
+      0.4286,
+      0.9286,
+      1.0,
+      0.5357,
+      1.0
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 15.4
+   "seconds": 15.6
   },
   {
    "task_id": "click-bytesize-type-b2749b0a",
@@ -270,12 +366,44 @@
        "line": 558,
        "op": "return-none"
       }
+     ],
+     "mutant_rewards": [
+      0.96,
+      0.88,
+      0.8,
+      0.96,
+      0.96,
+      0.92,
+      0.96,
+      1.0,
+      0.92,
+      0.96,
+      0.96,
+      0.96,
+      0.96,
+      0.96,
+      1.0,
+      0.08,
+      1.0,
+      0.96,
+      0.08,
+      0.88,
+      0.28,
+      0.92,
+      0.2,
+      0.2,
+      0.56,
+      0.4,
+      0.4,
+      0.96,
+      0.44,
+      1.0
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 14.4
+   "seconds": 14.0
   },
   {
    "task_id": "click-bytesize-type-fced2bcd",
@@ -337,6 +465,38 @@
        "line": 559,
        "op": "return-none"
       }
+     ],
+     "mutant_rewards": [
+      0.96,
+      0.88,
+      0.96,
+      0.96,
+      0.96,
+      0.96,
+      1.0,
+      0.92,
+      0.96,
+      0.96,
+      0.96,
+      1.0,
+      1.0,
+      0.08,
+      0.08,
+      0.96,
+      0.24,
+      0.24,
+      0.4,
+      0.4,
+      0.2,
+      0.2,
+      0.84,
+      0.36,
+      0.84,
+      0.64,
+      0.96,
+      1.0,
+      0.6,
+      1.0
      ]
     },
     "expected_reward_nop": 0.0,
@@ -394,12 +554,247 @@
        "line": 561,
        "op": "return-none"
       }
+     ],
+     "mutant_rewards": [
+      0.96,
+      0.92,
+      0.8,
+      0.96,
+      0.96,
+      0.96,
+      0.84,
+      0.96,
+      0.96,
+      0.04,
+      0.08,
+      0.96,
+      0.08,
+      0.08,
+      0.88,
+      0.2,
+      0.96,
+      0.24,
+      0.24,
+      0.64,
+      0.92,
+      0.96,
+      0.96,
+      0.84,
+      0.8,
+      0.68,
+      1.0,
+      1.0,
+      0.6,
+      1.0
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 14.7
+   "seconds": 14.3
+  },
+  {
+   "task_id": "click-keyvalue-type-7e4ab270",
+   "title": "Add a `click.KeyValue` parameter type",
+   "blueprint": "keyvalue-type",
+   "family": "new parameter type: structured pairs",
+   "extension_point": "click.types.ParamType subclass + top-level export",
+   "variant": "eq-str-empty-ok",
+   "axes": {
+    "separator": "=",
+    "value_type": "str",
+    "key_rule": "nonempty",
+    "case_folded_keys": false,
+    "strip_whitespace": false,
+    "empty_value_allowed": true
+   },
+   "difficulty": "easy",
+   "touched_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "patch_added_lines": 27,
+   "fail_to_pass": 16,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 16,
+    "nop_feature_total": 16,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 16,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 14,
+     "killed": 13,
+     "invalid": 0,
+     "score": 0.929,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 527,
+       "op": "string"
+      }
+     ],
+     "mutant_rewards": [
+      0.9375,
+      0.25,
+      0.9375,
+      1.0,
+      0.0625,
+      0.9375,
+      0.125,
+      0.125,
+      0.875,
+      0.8125,
+      0.25,
+      0.25,
+      0.9375,
+      0.3125
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 8.5
+  },
+  {
+   "task_id": "click-keyvalue-type-7bbde7b1",
+   "title": "Add a `click.KeyValue` parameter type",
+   "blueprint": "keyvalue-type",
+   "family": "new parameter type: structured pairs",
+   "extension_point": "click.types.ParamType subclass + top-level export",
+   "variant": "colon-int-folded-keys",
+   "axes": {
+    "separator": ":",
+    "value_type": "int",
+    "key_rule": "nonempty",
+    "case_folded_keys": true,
+    "strip_whitespace": false,
+    "empty_value_allowed": false
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "patch_added_lines": 38,
+   "fail_to_pass": 17,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 17,
+    "nop_feature_total": 17,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 17,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 18,
+     "killed": 17,
+     "invalid": 0,
+     "score": 0.944,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 527,
+       "op": "string"
+      }
+     ],
+     "mutant_rewards": [
+      0.9412,
+      0.2353,
+      0.9412,
+      1.0,
+      0.0588,
+      0.9412,
+      0.1176,
+      0.1176,
+      0.8824,
+      0.8824,
+      0.2353,
+      0.2353,
+      0.9412,
+      0.2941,
+      0.2941,
+      0.9412,
+      0.6471,
+      0.7059
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 9.2
+  },
+  {
+   "task_id": "click-keyvalue-type-9c61059e",
+   "title": "Add a `click.KeyValue` parameter type",
+   "blueprint": "keyvalue-type",
+   "family": "new parameter type: structured pairs",
+   "extension_point": "click.types.ParamType subclass + top-level export",
+   "variant": "eq-float-identifier-strip",
+   "axes": {
+    "separator": "=",
+    "value_type": "float",
+    "key_rule": "identifier",
+    "case_folded_keys": false,
+    "strip_whitespace": true,
+    "empty_value_allowed": false
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "patch_added_lines": 42,
+   "fail_to_pass": 16,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 16,
+    "nop_feature_total": 16,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 16,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 21,
+     "killed": 20,
+     "invalid": 0,
+     "score": 0.952,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 527,
+       "op": "string"
+      }
+     ],
+     "mutant_rewards": [
+      0.9375,
+      0.25,
+      0.9375,
+      1.0,
+      0.0625,
+      0.9375,
+      0.125,
+      0.125,
+      0.875,
+      0.875,
+      0.25,
+      0.25,
+      0.9375,
+      0.3125,
+      0.3125,
+      0.9375,
+      0.375,
+      0.375,
+      0.9375,
+      0.6875,
+      0.75
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 9.9
   },
   {
    "task_id": "click-range-step-a5755f20",
@@ -438,12 +833,34 @@
        "line": 706,
        "op": "compare"
       }
+     ],
+     "mutant_rewards": [
+      0.0,
+      0.1333,
+      0.6667,
+      0.0667,
+      0.9333,
+      0.9333,
+      0.7333,
+      0.7333,
+      0.8667,
+      0.9333,
+      0.8,
+      0.9333,
+      0.5333,
+      1.0,
+      0.6667,
+      0.8,
+      0.8667,
+      0.8667,
+      0.8667,
+      0.8667
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 10.3
+   "seconds": 9.8
   },
   {
    "task_id": "click-range-step-f184f0cc",
@@ -482,12 +899,34 @@
        "line": 706,
        "op": "compare"
       }
+     ],
+     "mutant_rewards": [
+      0.0,
+      0.1,
+      0.8,
+      0.05,
+      0.95,
+      0.95,
+      0.6,
+      0.6,
+      0.85,
+      0.95,
+      0.65,
+      0.9,
+      0.45,
+      1.0,
+      0.75,
+      0.65,
+      0.8,
+      0.8,
+      0.8,
+      0.85
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 10.4
+   "seconds": 10.3
   },
   {
    "task_id": "click-range-step-0108da9c",
@@ -526,12 +965,219 @@
        "line": 706,
        "op": "compare"
       }
+     ],
+     "mutant_rewards": [
+      0.0,
+      0.0952,
+      0.7619,
+      0.0476,
+      0.9524,
+      0.6667,
+      0.7143,
+      0.7143,
+      0.8095,
+      0.9524,
+      0.6667,
+      0.9524,
+      0.381,
+      1.0,
+      0.5714,
+      0.7619,
+      0.9048,
+      0.9048,
+      0.9048,
+      0.9048
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
    "seconds": 10.8
+  },
+  {
+   "task_id": "click-choice-aliases-afef94d5",
+   "title": "Add aliases to `click.Choice`",
+   "blueprint": "choice-aliases",
+   "family": "rule change in an existing type: choices",
+   "extension_point": "click.types.Choice (init, convert, errors, completion)",
+   "variant": "exact-aliases-hidden",
+   "axes": {
+    "aliases_follow_case_sensitive": false,
+    "aliases_in_error_message": false,
+    "aliases_completed": false
+   },
+   "difficulty": "easy",
+   "touched_files": [
+    "src/click/types.py"
+   ],
+   "patch_added_lines": 16,
+   "fail_to_pass": 11,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 11,
+    "nop_feature_total": 11,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 11,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 13,
+     "killed": 12,
+     "invalid": 0,
+     "score": 0.923,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 388,
+       "op": "string"
+      }
+     ],
+     "mutant_rewards": [
+      0.9091,
+      0.4545,
+      0.0,
+      0.0,
+      0.9091,
+      1.0,
+      0.0909,
+      0.0909,
+      0.9091,
+      0.7273,
+      0.3636,
+      0.3636,
+      0.7273
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 7.5
+  },
+  {
+   "task_id": "click-choice-aliases-3eb0ef71",
+   "title": "Add aliases to `click.Choice`",
+   "blueprint": "choice-aliases",
+   "family": "rule change in an existing type: choices",
+   "extension_point": "click.types.Choice (init, convert, errors, completion)",
+   "variant": "case-following-listed-completed",
+   "axes": {
+    "aliases_follow_case_sensitive": true,
+    "aliases_in_error_message": true,
+    "aliases_completed": true
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py"
+   ],
+   "patch_added_lines": 26,
+   "fail_to_pass": 12,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 12,
+    "nop_feature_total": 12,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 12,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 18,
+     "killed": 17,
+     "invalid": 0,
+     "score": 0.944,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 388,
+       "op": "string"
+      }
+     ],
+     "mutant_rewards": [
+      0.9167,
+      0.25,
+      0.0,
+      0.0,
+      0.9167,
+      1.0,
+      0.0833,
+      0.0833,
+      0.9167,
+      0.6667,
+      0.4167,
+      0.4167,
+      0.75,
+      0.9167,
+      0.9167,
+      0.9167,
+      0.9167,
+      0.9167
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 9.0
+  },
+  {
+   "task_id": "click-choice-aliases-15745212",
+   "title": "Add aliases to `click.Choice`",
+   "blueprint": "choice-aliases",
+   "family": "rule change in an existing type: choices",
+   "extension_point": "click.types.Choice (init, convert, errors, completion)",
+   "variant": "case-following-completed-only",
+   "axes": {
+    "aliases_follow_case_sensitive": true,
+    "aliases_in_error_message": false,
+    "aliases_completed": true
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py"
+   ],
+   "patch_added_lines": 22,
+   "fail_to_pass": 12,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 12,
+    "nop_feature_total": 12,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 12,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 16,
+     "killed": 15,
+     "invalid": 0,
+     "score": 0.938,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 388,
+       "op": "string"
+      }
+     ],
+     "mutant_rewards": [
+      0.9167,
+      0.3333,
+      0.0,
+      0.0,
+      0.9167,
+      1.0,
+      0.0833,
+      0.0833,
+      0.9167,
+      0.6667,
+      0.4167,
+      0.4167,
+      0.75,
+      0.9167,
+      0.9167,
+      0.9167
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 8.5
   },
   {
    "task_id": "click-option-relations-992d0433",
@@ -575,12 +1221,34 @@
        "line": 3722,
        "op": "string"
       }
+     ],
+     "mutant_rewards": [
+      0.3333,
+      0.3333,
+      0.4444,
+      0.4444,
+      0.0,
+      0.4444,
+      0.7778,
+      0.4444,
+      0.4444,
+      0.6667,
+      0.6667,
+      0.4444,
+      1.0,
+      0.8889,
+      1.0,
+      0.2222,
+      0.2222,
+      0.4444,
+      0.5556,
+      0.5556
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 11.9
+   "seconds": 11.7
   },
   {
    "task_id": "click-option-relations-aa9a64bf",
@@ -624,12 +1292,36 @@
        "line": 3722,
        "op": "string"
       }
+     ],
+     "mutant_rewards": [
+      0.375,
+      0.375,
+      0.5,
+      0.5,
+      0.0,
+      0.0,
+      0.5,
+      0.625,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1.0,
+      0.875,
+      1.0,
+      0.375,
+      0.375,
+      0.5,
+      0.5,
+      0.625,
+      0.625
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 13.1
+   "seconds": 12.7
   },
   {
    "task_id": "click-option-relations-7c4b239f",
@@ -673,12 +1365,40 @@
        "line": 3723,
        "op": "string"
       }
+     ],
+     "mutant_rewards": [
+      0.375,
+      0.375,
+      0.4375,
+      0.4375,
+      0.0,
+      0.0,
+      0.625,
+      0.4375,
+      0.6875,
+      0.4375,
+      0.4375,
+      0.5625,
+      0.5625,
+      0.375,
+      1.0,
+      0.9375,
+      1.0,
+      0.25,
+      0.25,
+      0.625,
+      0.6875,
+      0.6875,
+      0.75,
+      0.75,
+      0.8125,
+      0.8125
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 15.3
+   "seconds": 15.2
   },
   {
    "task_id": "click-command-aliases-fe278a81",
@@ -732,12 +1452,44 @@
        "line": 2131,
        "op": "boolop"
       }
+     ],
+     "mutant_rewards": [
+      0.0,
+      0.0667,
+      0.9333,
+      0.9333,
+      0.9333,
+      0.9333,
+      0.8,
+      0.0667,
+      0.8,
+      0.0667,
+      0.0667,
+      1.0,
+      1.0,
+      0.6,
+      0.6,
+      0.5333,
+      0.5333,
+      0.6,
+      0.6,
+      0.6667,
+      0.9333,
+      0.9333,
+      0.9333,
+      1.0,
+      0.9333,
+      1.0,
+      0.9333,
+      0.9333,
+      0.9333,
+      0.9333
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 16.3
+   "seconds": 16.0
   },
   {
    "task_id": "click-command-aliases-b452a86a",
@@ -781,12 +1533,36 @@
        "line": 1821,
        "op": "string"
       }
+     ],
+     "mutant_rewards": [
+      0.0,
+      0.0667,
+      0.9333,
+      0.9333,
+      0.9333,
+      0.9333,
+      0.8,
+      0.0667,
+      0.8,
+      0.0667,
+      0.0667,
+      1.0,
+      1.0,
+      0.6,
+      0.6,
+      0.5333,
+      0.5333,
+      0.6,
+      0.6,
+      0.6667,
+      0.9333,
+      0.9333
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 12.9
+   "seconds": 13.0
   },
   {
    "task_id": "click-command-aliases-dbf15a79",
@@ -840,15 +1616,47 @@
        "line": 2134,
        "op": "boolop"
       }
+     ],
+     "mutant_rewards": [
+      0.0,
+      0.0667,
+      0.9333,
+      0.9333,
+      0.9333,
+      0.9333,
+      0.8,
+      0.0667,
+      0.8,
+      0.0667,
+      0.0667,
+      1.0,
+      1.0,
+      0.6,
+      0.6,
+      0.5333,
+      0.6,
+      0.6,
+      0.6667,
+      0.9333,
+      0.9333,
+      0.9333,
+      1.0,
+      0.9333,
+      0.9333,
+      0.9333,
+      1.0,
+      0.9333,
+      0.9333,
+      0.9333
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 17.8
+   "seconds": 16.8
   },
   {
-   "task_id": "click-command-abbreviations-5c66d0d2",
+   "task_id": "click-command-abbreviations-7bb6bbc2",
    "title": "Allow unique-prefix abbreviations of subcommands",
    "blueprint": "command-abbreviations",
    "family": "dispatch: subcommand resolution",
@@ -856,20 +1664,21 @@
    "variant": "any-prefix-hidden-excluded",
    "axes": {
     "min_prefix": 1,
-    "hidden_commands_abbreviable": false
+    "hidden_commands_abbreviable": false,
+    "case_insensitive_prefix": false
    },
    "difficulty": "medium",
    "touched_files": [
     "src/click/core.py"
    ],
    "patch_added_lines": 25,
-   "fail_to_pass": 11,
+   "fail_to_pass": 12,
    "pass_to_pass": 2410,
    "validation": {
-    "nop_feature_failing": 11,
-    "nop_feature_total": 11,
+    "nop_feature_failing": 12,
+    "nop_feature_total": 12,
     "nop_collection_error": false,
-    "oracle_feature_passing": 11,
+    "oracle_feature_passing": 12,
     "oracle_regressions_passing": 2410,
     "oracle_repeat_identical": true,
     "mutation": {
@@ -883,15 +1692,42 @@
        "line": 2120,
        "op": "compare"
       }
+     ],
+     "mutant_rewards": [
+      0.9167,
+      0.4167,
+      0.8333,
+      0.5,
+      0.9167,
+      0.9167,
+      0.5833,
+      0.5833,
+      0.5833,
+      0.5,
+      0.8333,
+      0.5833,
+      0.5,
+      0.5833,
+      0.4167,
+      0.4167,
+      0.5833,
+      0.75,
+      0.6667,
+      0.8333,
+      1.0,
+      0.9167,
+      0.75,
+      0.8333,
+      0.8333
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 12.5
+   "seconds": 13.6
   },
   {
-   "task_id": "click-command-abbreviations-d78b30e5",
+   "task_id": "click-command-abbreviations-fa936a92",
    "title": "Allow unique-prefix abbreviations of subcommands",
    "blueprint": "command-abbreviations",
    "family": "dispatch: subcommand resolution",
@@ -899,20 +1735,21 @@
    "variant": "min3-prefix-hidden-included",
    "axes": {
     "min_prefix": 3,
-    "hidden_commands_abbreviable": true
+    "hidden_commands_abbreviable": true,
+    "case_insensitive_prefix": false
    },
    "difficulty": "medium",
    "touched_files": [
     "src/click/core.py"
    ],
    "patch_added_lines": 25,
-   "fail_to_pass": 11,
+   "fail_to_pass": 12,
    "pass_to_pass": 2410,
    "validation": {
-    "nop_feature_failing": 11,
-    "nop_feature_total": 11,
+    "nop_feature_failing": 12,
+    "nop_feature_total": 12,
     "nop_collection_error": false,
-    "oracle_feature_passing": 11,
+    "oracle_feature_passing": 12,
     "oracle_regressions_passing": 2410,
     "oracle_repeat_identical": true,
     "mutation": {
@@ -926,17 +1763,280 @@
        "line": 2120,
        "op": "compare"
       }
+     ],
+     "mutant_rewards": [
+      0.9167,
+      0.3333,
+      0.75,
+      0.5,
+      0.8333,
+      0.8333,
+      0.5833,
+      0.5833,
+      0.5833,
+      0.5833,
+      0.5833,
+      0.5833,
+      0.5,
+      0.5,
+      0.5,
+      0.6667,
+      0.75,
+      0.8333,
+      1.0,
+      0.9167,
+      0.8333,
+      0.9167,
+      0.9167
      ]
     },
     "expected_reward_nop": 0.0,
     "expected_reward_oracle": 1.0
    },
-   "seconds": 12.0
+   "seconds": 12.6
+  },
+  {
+   "task_id": "click-command-abbreviations-239345b5",
+   "title": "Allow unique-prefix abbreviations of subcommands",
+   "blueprint": "command-abbreviations",
+   "family": "dispatch: subcommand resolution",
+   "extension_point": "click.core.Group.__init__ + Group.resolve_command",
+   "variant": "min2-caseless-hidden-excluded",
+   "axes": {
+    "min_prefix": 2,
+    "hidden_commands_abbreviable": false,
+    "case_insensitive_prefix": true
+   },
+   "difficulty": "hard",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 25,
+   "fail_to_pass": 13,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 13,
+    "nop_feature_total": 13,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 13,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 25,
+     "killed": 22,
+     "invalid": 0,
+     "score": 0.88,
+     "survivors": [
+      {
+       "file": "src/click/core.py",
+       "line": 2108,
+       "op": "compare"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 2108,
+       "op": "off-by-one"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 2120,
+       "op": "compare"
+      }
+     ],
+     "mutant_rewards": [
+      0.9231,
+      0.3846,
+      0.6923,
+      0.5385,
+      1.0,
+      1.0,
+      0.6154,
+      0.6154,
+      0.6154,
+      0.5385,
+      0.9231,
+      0.6154,
+      0.5385,
+      0.6154,
+      0.4615,
+      0.4615,
+      0.5385,
+      0.7692,
+      0.7692,
+      0.9231,
+      1.0,
+      0.8462,
+      0.7692,
+      0.8462,
+      0.8462
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 13.3
+  },
+  {
+   "task_id": "click-command-sections-1c239fce",
+   "title": "Group subcommands into help sections",
+   "blueprint": "command-sections",
+   "family": "help rendering: command sections",
+   "extension_point": "click.core.Command.__init__ + Group.format_commands",
+   "variant": "appearance-default-first",
+   "axes": {
+    "section_order": "appearance",
+    "unsectioned_title": "Commands",
+    "unsectioned_position": "first"
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 13,
+   "fail_to_pass": 8,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 8,
+    "nop_feature_total": 8,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 8,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 11,
+     "killed": 11,
+     "invalid": 0,
+     "score": 1.0,
+     "survivors": [],
+     "mutant_rewards": [
+      0.25,
+      0.5,
+      0.5,
+      0.375,
+      0.5,
+      0.5,
+      0.5,
+      0.75,
+      0.375,
+      0.5,
+      0.5
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 8.1
+  },
+  {
+   "task_id": "click-command-sections-3bd62031",
+   "title": "Group subcommands into help sections",
+   "blueprint": "command-sections",
+   "family": "help rendering: command sections",
+   "extension_point": "click.core.Command.__init__ + Group.format_commands",
+   "variant": "alphabetical-other-last",
+   "axes": {
+    "section_order": "alphabetical",
+    "unsectioned_title": "Other Commands",
+    "unsectioned_position": "last"
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 13,
+   "fail_to_pass": 8,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 8,
+    "nop_feature_total": 8,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 8,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 12,
+     "killed": 12,
+     "invalid": 0,
+     "score": 1.0,
+     "survivors": [],
+     "mutant_rewards": [
+      0.25,
+      0.5,
+      0.5,
+      0.375,
+      0.5,
+      0.5,
+      0.5,
+      0.375,
+      0.75,
+      0.875,
+      0.5,
+      0.5
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 9.3
+  },
+  {
+   "task_id": "click-command-sections-51fee004",
+   "title": "Group subcommands into help sections",
+   "blueprint": "command-sections",
+   "family": "help rendering: command sections",
+   "extension_point": "click.core.Command.__init__ + Group.format_commands",
+   "variant": "explicit-order-default-last",
+   "axes": {
+    "section_order": "explicit",
+    "unsectioned_title": "Commands",
+    "unsectioned_position": "last"
+   },
+   "difficulty": "hard",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 17,
+   "fail_to_pass": 10,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 10,
+    "nop_feature_total": 10,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 10,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 14,
+     "killed": 14,
+     "invalid": 0,
+     "score": 1.0,
+     "survivors": [],
+     "mutant_rewards": [
+      0.7,
+      0.3,
+      0.5,
+      0.5,
+      0.3,
+      0.2,
+      0.4,
+      0.5,
+      0.5,
+      0.5,
+      0.6,
+      0.4,
+      0.6,
+      0.6
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 9.9
   }
  ],
  "rejected": [],
  "timings": {
-  "baseline": 11.5,
-  "total": 247.5
+  "baseline": 11.8,
+  "total": 339.5
  }
 }

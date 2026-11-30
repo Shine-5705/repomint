@@ -1,0 +1,475 @@
+{
+ "tasks": 27,
+ "blueprints": 9,
+ "families": 7,
+ "symbols_defined_by_reference_patches": [
+  "ByteSize",
+  "Duration",
+  "KeyValue",
+  "__repr__",
+  "_describe_bounds",
+  "check_relations",
+  "convert",
+  "explicit",
+  "get_metavar",
+  "lookup"
+ ],
+ "edit_sites_total": 81,
+ "distinct_axis_settings": 27,
+ "instruction_jaccard_within_blueprint_mean": 0.884,
+ "instruction_jaccard_across_blueprints_mean": 0.32,
+ "instruction_jaccard_max_any_pair": 0.994,
+ "instruction_lines_differing_within_blueprint_mean": 0.313,
+ "instruction_lines_differing_within_blueprint_min": 0.125,
+ "patch_jaccard_within_blueprint_mean": 0.693,
+ "patch_jaccard_across_blueprints_mean": 0.027,
+ "tier_counts": {
+  "hard": 9,
+  "medium": 9,
+  "easy": 9
+ },
+ "mutants_evaluated": 600,
+ "mutants_with_partial_credit": 535,
+ "mutant_feature_share_mean": 0.65,
+ "tasks_detail": {
+  "click-bytesize-type-2b142042": {
+   "blueprint": "bytesize-type",
+   "authored": "medium",
+   "tier": "hard",
+   "complexity": 3.55,
+   "added_lines": 46,
+   "edit_sites": 2,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "defines": [
+    "ByteSize",
+    "__repr__",
+    "convert"
+   ],
+   "requirements": 8,
+   "f2p": 25
+  },
+  "click-bytesize-type-b2749b0a": {
+   "blueprint": "bytesize-type",
+   "authored": "medium",
+   "tier": "hard",
+   "complexity": 2.85,
+   "added_lines": 43,
+   "edit_sites": 2,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "defines": [
+    "ByteSize",
+    "__repr__",
+    "convert"
+   ],
+   "requirements": 7,
+   "f2p": 25
+  },
+  "click-bytesize-type-fced2bcd": {
+   "blueprint": "bytesize-type",
+   "authored": "medium",
+   "tier": "hard",
+   "complexity": 3.42,
+   "added_lines": 44,
+   "edit_sites": 2,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "defines": [
+    "ByteSize",
+    "__repr__",
+    "convert"
+   ],
+   "requirements": 8,
+   "f2p": 25
+  },
+  "click-choice-aliases-15745212": {
+   "blueprint": "choice-aliases",
+   "authored": "medium",
+   "tier": "medium",
+   "complexity": -1.86,
+   "added_lines": 22,
+   "edit_sites": 3,
+   "files": [
+    "src/click/types.py"
+   ],
+   "defines": [],
+   "requirements": 7,
+   "f2p": 12
+  },
+  "click-choice-aliases-3eb0ef71": {
+   "blueprint": "choice-aliases",
+   "authored": "medium",
+   "tier": "medium",
+   "complexity": -0.73,
+   "added_lines": 26,
+   "edit_sites": 4,
+   "files": [
+    "src/click/types.py"
+   ],
+   "defines": [],
+   "requirements": 7,
+   "f2p": 12
+  },
+  "click-choice-aliases-afef94d5": {
+   "blueprint": "choice-aliases",
+   "authored": "easy",
+   "tier": "easy",
+   "complexity": -3.29,
+   "added_lines": 16,
+   "edit_sites": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "defines": [],
+   "requirements": 7,
+   "f2p": 11
+  },
+  "click-command-abbreviations-239345b5": {
+   "blueprint": "command-abbreviations",
+   "authored": "hard",
+   "tier": "easy",
+   "complexity": -2.37,
+   "added_lines": 25,
+   "edit_sites": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [],
+   "requirements": 7,
+   "f2p": 13
+  },
+  "click-command-abbreviations-7bb6bbc2": {
+   "blueprint": "command-abbreviations",
+   "authored": "medium",
+   "tier": "easy",
+   "complexity": -2.53,
+   "added_lines": 25,
+   "edit_sites": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [],
+   "requirements": 7,
+   "f2p": 12
+  },
+  "click-command-abbreviations-fa936a92": {
+   "blueprint": "command-abbreviations",
+   "authored": "medium",
+   "tier": "easy",
+   "complexity": -2.53,
+   "added_lines": 25,
+   "edit_sites": 2,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [],
+   "requirements": 7,
+   "f2p": 12
+  },
+  "click-command-aliases-b452a86a": {
+   "blueprint": "command-aliases",
+   "authored": "medium",
+   "tier": "medium",
+   "complexity": -0.17,
+   "added_lines": 22,
+   "edit_sites": 5,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [],
+   "requirements": 6,
+   "f2p": 15
+  },
+  "click-command-aliases-dbf15a79": {
+   "blueprint": "command-aliases",
+   "authored": "hard",
+   "tier": "medium",
+   "complexity": 1.17,
+   "added_lines": 29,
+   "edit_sites": 6,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [],
+   "requirements": 6,
+   "f2p": 15
+  },
+  "click-command-aliases-fe278a81": {
+   "blueprint": "command-aliases",
+   "authored": "medium",
+   "tier": "medium",
+   "complexity": 0.9,
+   "added_lines": 25,
+   "edit_sites": 6,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [],
+   "requirements": 6,
+   "f2p": 15
+  },
+  "click-command-sections-1c239fce": {
+   "blueprint": "command-sections",
+   "authored": "medium",
+   "tier": "easy",
+   "complexity": -3.6,
+   "added_lines": 13,
+   "edit_sites": 3,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [],
+   "requirements": 6,
+   "f2p": 8
+  },
+  "click-command-sections-3bd62031": {
+   "blueprint": "command-sections",
+   "authored": "medium",
+   "tier": "easy",
+   "complexity": -3.6,
+   "added_lines": 13,
+   "edit_sites": 3,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [],
+   "requirements": 6,
+   "f2p": 8
+  },
+  "click-command-sections-51fee004": {
+   "blueprint": "command-sections",
+   "authored": "hard",
+   "tier": "easy",
+   "complexity": -2.15,
+   "added_lines": 17,
+   "edit_sites": 4,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [],
+   "requirements": 6,
+   "f2p": 10
+  },
+  "click-duration-type-c8d6d45a": {
+   "blueprint": "duration-type",
+   "authored": "medium",
+   "tier": "hard",
+   "complexity": 4.29,
+   "added_lines": 65,
+   "edit_sites": 3,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "defines": [
+    "Duration",
+    "__repr__",
+    "convert"
+   ],
+   "requirements": 4,
+   "f2p": 29
+  },
+  "click-duration-type-d069d941": {
+   "blueprint": "duration-type",
+   "authored": "hard",
+   "tier": "hard",
+   "complexity": 4.85,
+   "added_lines": 68,
+   "edit_sites": 3,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "defines": [
+    "Duration",
+    "__repr__",
+    "convert"
+   ],
+   "requirements": 5,
+   "f2p": 28
+  },
+  "click-duration-type-e4159636": {
+   "blueprint": "duration-type",
+   "authored": "medium",
+   "tier": "hard",
+   "complexity": 3.64,
+   "added_lines": 60,
+   "edit_sites": 3,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "defines": [
+    "Duration",
+    "__repr__",
+    "convert"
+   ],
+   "requirements": 4,
+   "f2p": 27
+  },
+  "click-keyvalue-type-7bbde7b1": {
+   "blueprint": "keyvalue-type",
+   "authored": "medium",
+   "tier": "hard",
+   "complexity": 3.28,
+   "added_lines": 38,
+   "edit_sites": 2,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "defines": [
+    "KeyValue",
+    "convert",
+    "get_metavar"
+   ],
+   "requirements": 11,
+   "f2p": 17
+  },
+  "click-keyvalue-type-7e4ab270": {
+   "blueprint": "keyvalue-type",
+   "authored": "easy",
+   "tier": "hard",
+   "complexity": 2.39,
+   "added_lines": 27,
+   "edit_sites": 2,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "defines": [
+    "KeyValue",
+    "convert",
+    "get_metavar"
+   ],
+   "requirements": 11,
+   "f2p": 16
+  },
+  "click-keyvalue-type-9c61059e": {
+   "blueprint": "keyvalue-type",
+   "authored": "medium",
+   "tier": "hard",
+   "complexity": 3.4,
+   "added_lines": 42,
+   "edit_sites": 2,
+   "files": [
+    "src/click/__init__.py",
+    "src/click/types.py"
+   ],
+   "defines": [
+    "KeyValue",
+    "convert",
+    "get_metavar"
+   ],
+   "requirements": 11,
+   "f2p": 16
+  },
+  "click-option-relations-7c4b239f": {
+   "blueprint": "option-relations",
+   "authored": "hard",
+   "tier": "medium",
+   "complexity": -1.01,
+   "added_lines": 48,
+   "edit_sites": 3,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [
+    "check_relations",
+    "explicit",
+    "lookup"
+   ],
+   "requirements": 4,
+   "f2p": 16
+  },
+  "click-option-relations-992d0433": {
+   "blueprint": "option-relations",
+   "authored": "medium",
+   "tier": "easy",
+   "complexity": -2.78,
+   "added_lines": 38,
+   "edit_sites": 3,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [
+    "check_relations",
+    "explicit",
+    "lookup"
+   ],
+   "requirements": 4,
+   "f2p": 9
+  },
+  "click-option-relations-aa9a64bf": {
+   "blueprint": "option-relations",
+   "authored": "medium",
+   "tier": "easy",
+   "complexity": -2.94,
+   "added_lines": 38,
+   "edit_sites": 3,
+   "files": [
+    "src/click/core.py"
+   ],
+   "defines": [
+    "check_relations",
+    "explicit",
+    "lookup"
+   ],
+   "requirements": 4,
+   "f2p": 8
+  },
+  "click-range-step-0108da9c": {
+   "blueprint": "range-step",
+   "authored": "hard",
+   "tier": "medium",
+   "complexity": -0.33,
+   "added_lines": 26,
+   "edit_sites": 4,
+   "files": [
+    "src/click/types.py"
+   ],
+   "defines": [
+    "_describe_bounds"
+   ],
+   "requirements": 5,
+   "f2p": 21
+  },
+  "click-range-step-a5755f20": {
+   "blueprint": "range-step",
+   "authored": "medium",
+   "tier": "medium",
+   "complexity": -1.76,
+   "added_lines": 24,
+   "edit_sites": 3,
+   "files": [
+    "src/click/types.py"
+   ],
+   "defines": [
+    "_describe_bounds"
+   ],
+   "requirements": 6,
+   "f2p": 15
+  },
+  "click-range-step-f184f0cc": {
+   "blueprint": "range-step",
+   "authored": "medium",
+   "tier": "medium",
+   "complexity": -2.11,
+   "added_lines": 20,
+   "edit_sites": 2,
+   "files": [
+    "src/click/types.py"
+   ],
+   "defines": [],
+   "requirements": 6,
+   "f2p": 20
+  }
+ }
+}

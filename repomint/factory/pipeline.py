@@ -182,7 +182,7 @@ class Factory:
             # skip docstring-only lines: mutating them cannot change behaviour
             cands += mutants(f, src, lines, limit=self.mutant_limit)
         cands = cands[: self.mutant_limit]
-        killed, survived, invalid = 0, [], 0
+        killed, survived, invalid, shares = 0, [], 0, []
         for m in cands:
             p = self.repo.path / m.file
             orig = p.read_text()
@@ -192,7 +192,9 @@ class Factory:
                 if any(k.startswith("__collection__") for k in res) and len(res) == 1:
                     invalid += 1
                     continue
-                if any(res.get(k) != "passed" for k in f2p):
+                share = sum(1 for k in f2p if res.get(k) == "passed") / len(f2p)
+                shares.append(round(share, 4))
+                if share < 1:
                     killed += 1
                 else:
                     survived.append({"file": m.file, "line": m.line, "op": m.op})
@@ -200,7 +202,8 @@ class Factory:
                 p.write_text(orig)
         total = killed + len(survived)
         return {"total": total, "killed": killed, "invalid": invalid,
-                "score": round(killed / total, 3) if total else None, "survivors": survived[:10]}
+                "score": round(killed / total, 3) if total else None, "survivors": survived[:10],
+                "mutant_rewards": shares}
 
     def _reject(self, key: str, reason: str, detail: list) -> None:
         self.report.rejected.append({"variant": key, "reason": reason, "detail": [str(d) for d in detail]})

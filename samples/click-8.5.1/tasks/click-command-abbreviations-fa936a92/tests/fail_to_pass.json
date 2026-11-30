@@ -1,0 +1,14 @@
+[
+ "test_feature.py::test_ambiguous_prefix",
+ "test_feature.py::test_attribute",
+ "test_feature.py::test_disabled_by_default",
+ "test_feature.py::test_exact_match_beats_prefix",
+ "test_feature.py::test_full_names_still_work",
+ "test_feature.py::test_hidden_command_prefix",
+ "test_feature.py::test_no_error_during_completion",
+ "test_feature.py::test_options_not_abbreviated",
+ "test_feature.py::test_prefix_below_minimum_is_unknown",
+ "test_feature.py::test_prefix_case_sensitive",
+ "test_feature.py::test_short_prefix_rule",
+ "test_feature.py::test_unique_prefix_selects_command"
+]

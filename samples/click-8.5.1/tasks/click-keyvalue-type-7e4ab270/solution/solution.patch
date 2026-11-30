@@ -1,0 +1,49 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..702da98 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import KeyValue as KeyValue
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..ba4fa7c 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -515,6 +515,32 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return [CompletionItem(c) for c in matched]
+ 
+ 
++class KeyValue(ParamType[tuple[str, t.Any]]):
++    """Parse ``KEY=VALUE`` into a ``(key, value)`` tuple; use with ``multiple=True`` for
++    repeated settings such as ``--set a=1 --set b=2``.
++    """
++
++    name = "key-value"
++    separator = '='
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "KEY=VALUE"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> tuple[str, t.Any]:
++        if isinstance(value, tuple):
++            return value
++        text = str(value)
++        if self.separator not in text:
++            self.fail(
++                _("{value!r} is not a KEY=VALUE pair.").format(value=text), param, ctx
++            )
++        key, raw = text.split(self.separator, 1)
++        if not key:
++            self.fail(_("{value!r} has an empty key.").format(value=text), param, ctx)
++        return (key, raw)
++
+ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 

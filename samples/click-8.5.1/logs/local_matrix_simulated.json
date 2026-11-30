@@ -18,13 +18,37 @@
   "ok": true
  },
  {
-  "task": "click-command-abbreviations-5c66d0d2",
+  "task": "click-choice-aliases-15745212",
   "nop": 0.0,
   "oracle": 1.0,
   "ok": true
  },
  {
-  "task": "click-command-abbreviations-d78b30e5",
+  "task": "click-choice-aliases-3eb0ef71",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "ok": true
+ },
+ {
+  "task": "click-choice-aliases-afef94d5",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "ok": true
+ },
+ {
+  "task": "click-command-abbreviations-239345b5",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "ok": true
+ },
+ {
+  "task": "click-command-abbreviations-7bb6bbc2",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "ok": true
+ },
+ {
+  "task": "click-command-abbreviations-fa936a92",
   "nop": 0.0,
   "oracle": 1.0,
   "ok": true
@@ -48,6 +72,24 @@
   "ok": true
  },
  {
+  "task": "click-command-sections-1c239fce",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "ok": true
+ },
+ {
+  "task": "click-command-sections-3bd62031",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "ok": true
+ },
+ {
+  "task": "click-command-sections-51fee004",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "ok": true
+ },
+ {
   "task": "click-duration-type-c8d6d45a",
   "nop": 0.0,
   "oracle": 1.0,
@@ -61,6 +103,24 @@
  },
  {
   "task": "click-duration-type-e4159636",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "ok": true
+ },
+ {
+  "task": "click-keyvalue-type-7bbde7b1",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "ok": true
+ },
+ {
+  "task": "click-keyvalue-type-7e4ab270",
+  "nop": 0.0,
+  "oracle": 1.0,
+  "ok": true
+ },
+ {
+  "task": "click-keyvalue-type-9c61059e",
   "nop": 0.0,
   "oracle": 1.0,
   "ok": true

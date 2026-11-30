@@ -1,0 +1,21 @@
+# Aliases for `click.Choice`
+
+Users type `--env prod` or `--env dev` instead of `production` / `development`. Let `Choice`
+accept aliases that map to a canonical choice.
+
+## Requirements
+
+1. `click.Choice` accepts a new keyword argument `aliases`: a mapping from an alternative spelling to one of the choices (default: no aliases). It is stored as a dict in `Choice.aliases`.
+2. At construction, an alias whose target is not one of `choices` raises `ValueError("Alias 'x' points to unknown choice 'c'.")`, and an alias that normalizes (see `normalize_choice`) to the same text as a choice raises `ValueError("Alias 'x' clashes with a choice.")` (names shown with `repr`). `case_sensitive` keeps its default of `True`.
+3. `convert` returns the alias target when the input is a string that matches an alias. A normal choice match is tried first, so choices always win.
+4. Alias matching is always exact (case-sensitive, no `token_normalize_func`), even when `case_sensitive=False`.
+5. Error messages, the metavar and `--help` output are unchanged: aliases are not shown.
+6. Shell completion is unchanged: only real choices are offered.
+7. Without aliases, `Choice` behaves exactly as before.
+
+Existing behaviour must not change; all existing tests must keep passing. Only changes under `src/`
+are evaluated.
+
+## Environment
+
+The `pallets/click` repository is checked out at `/app` (commit `cf19179e8e2f`, installed in editable mode with pytest). Hidden tests exercise the public API described above.

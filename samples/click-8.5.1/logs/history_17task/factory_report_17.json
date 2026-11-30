@@ -1,0 +1,942 @@
+{
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "base_ref": "8.5.1",
+ "baseline": {
+  "stable_passing": 2410,
+  "flaky": [],
+  "not_passing_here": [
+   "tests/test_chain.py::test_group_chaining",
+   "tests/test_termui.py::test_editor_windows_path_normalization[plain notepad]",
+   "tests/test_termui.py::test_editor_windows_path_normalization[quoted path with flag]",
+   "tests/test_termui.py::test_getchar_special_key_windows[\\x00-a]",
+   "tests/test_termui.py::test_getchar_special_key_windows[\\x00-b]",
+   "tests/test_termui.py::test_getchar_special_key_windows[\\xe0-c]",
+   "tests/test_termui.py::test_getchar_windows[False- ]",
+   "tests/test_termui.py::test_getchar_windows[False-H]",
+   "tests/test_termui.py::test_getchar_windows[False-\\u5b57]",
+   "tests/test_termui.py::test_getchar_windows[False-\\xc0]",
+   "tests/test_termui.py::test_getchar_windows[False-\\xe0H]",
+   "tests/test_termui.py::test_getchar_windows[False-\\xe0R]",
+   "tests/test_termui.py::test_getchar_windows[False-\\xe9]",
+   "tests/test_termui.py::test_getchar_windows[False-h]",
+   "tests/test_termui.py::test_getchar_windows[True- ]",
+   "tests/test_termui.py::test_getchar_windows[True-H]",
+   "tests/test_termui.py::test_getchar_windows[True-\\u5b57]",
+   "tests/test_termui.py::test_getchar_windows[True-\\xc0]",
+   "tests/test_termui.py::test_getchar_windows[True-\\xe0H]",
+   "tests/test_termui.py::test_getchar_windows[True-\\xe0R]",
+   "tests/test_termui.py::test_getchar_windows[True-\\xe9]",
+   "tests/test_termui.py::test_getchar_windows[True-h]",
+   "tests/test_termui.py::test_getchar_windows_exceptions[\\x03-KeyboardInterrupt]",
+   "tests/test_termui.py::test_getchar_windows_exceptions[\\x1a-EOFError]",
+   "tests/test_testing.py::test_capture_fd_windows_error",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less ]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0- less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0-less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less ]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1- less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test1-less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less ]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2- less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test2-less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less ]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3- less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test3-less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less ]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4- less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test4-less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less ]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7- less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test7-less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less ]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8- less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test8-less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less ]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9- less]",
+   "tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test9-less]"
+  ],
+  "skipped_or_other": 0,
+  "suite_seconds": 3.81
+ },
+ "tasks": [
+  {
+   "task_id": "click-duration-type-e4159636",
+   "title": "Add a `click.Duration` parameter type",
+   "blueprint": "duration-type",
+   "family": "new parameter type: quantity parsing",
+   "extension_point": "click.types.ParamType subclass + top-level export",
+   "variant": "smhd-compound-bare-s",
+   "axes": {
+    "units": "smhd",
+    "compound": true,
+    "bare_number_unit": "s",
+    "fractions": false,
+    "upper_bound": false
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "patch_added_lines": 60,
+   "fail_to_pass": 27,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 27,
+    "nop_feature_total": 27,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 27,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 30,
+     "killed": 29,
+     "invalid": 0,
+     "score": 0.967,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 575,
+       "op": "return-none"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 17.2
+  },
+  {
+   "task_id": "click-duration-type-c8d6d45a",
+   "title": "Add a `click.Duration` parameter type",
+   "blueprint": "duration-type",
+   "family": "new parameter type: quantity parsing",
+   "extension_point": "click.types.ParamType subclass + top-level export",
+   "variant": "ms-h-single-unit-required-frac",
+   "axes": {
+    "units": "ms-h",
+    "compound": false,
+    "bare_number_unit": "rejected",
+    "fractions": true,
+    "upper_bound": false
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "patch_added_lines": 65,
+   "fail_to_pass": 29,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 29,
+    "nop_feature_total": 29,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 29,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 30,
+     "killed": 27,
+     "invalid": 0,
+     "score": 0.9,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 568,
+       "op": "compare"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 569,
+       "op": "delete-call"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 580,
+       "op": "return-none"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 17.2
+  },
+  {
+   "task_id": "click-duration-type-d069d941",
+   "title": "Add a `click.Duration` parameter type",
+   "blueprint": "duration-type",
+   "family": "new parameter type: quantity parsing",
+   "extension_point": "click.types.ParamType subclass + top-level export",
+   "variant": "smhdw-compound-bare-m-max",
+   "axes": {
+    "units": "smhdw",
+    "compound": true,
+    "bare_number_unit": "m",
+    "fractions": false,
+    "upper_bound": true
+   },
+   "difficulty": "hard",
+   "touched_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "patch_added_lines": 68,
+   "fail_to_pass": 28,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 28,
+    "nop_feature_total": 28,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 28,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 30,
+     "killed": 28,
+     "invalid": 0,
+     "score": 0.933,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 572,
+       "op": "off-by-one"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 583,
+       "op": "return-none"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 15.4
+  },
+  {
+   "task_id": "click-bytesize-type-b2749b0a",
+   "title": "Add a `click.ByteSize` parameter type",
+   "blueprint": "bytesize-type",
+   "family": "new parameter type: quantity parsing",
+   "extension_point": "click.types.ParamType subclass + top-level export",
+   "variant": "si-and-iec-whole",
+   "axes": {
+    "unit_system": "si",
+    "bare_number": true,
+    "fractions": "whole",
+    "upper_bound": false,
+    "binary_units_rejected": false
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "patch_added_lines": 43,
+   "fail_to_pass": 25,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 25,
+    "nop_feature_total": 25,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 25,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 30,
+     "killed": 26,
+     "invalid": 0,
+     "score": 0.867,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 526,
+       "op": "string"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 526,
+       "op": "off-by-one"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 533,
+       "op": "drop-not"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 558,
+       "op": "return-none"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 14.4
+  },
+  {
+   "task_id": "click-bytesize-type-fced2bcd",
+   "title": "Add a `click.ByteSize` parameter type",
+   "blueprint": "bytesize-type",
+   "family": "new parameter type: quantity parsing",
+   "extension_point": "click.types.ParamType subclass + top-level export",
+   "variant": "binary-short-max",
+   "axes": {
+    "unit_system": "binary",
+    "bare_number": true,
+    "fractions": "none",
+    "upper_bound": true,
+    "binary_units_rejected": false
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "patch_added_lines": 44,
+   "fail_to_pass": 25,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 25,
+    "nop_feature_total": 25,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 25,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 30,
+     "killed": 25,
+     "invalid": 0,
+     "score": 0.833,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 526,
+       "op": "string"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 526,
+       "op": "off-by-one"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 526,
+       "op": "off-by-one"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 550,
+       "op": "off-by-one"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 559,
+       "op": "return-none"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 14.0
+  },
+  {
+   "task_id": "click-bytesize-type-2b142042",
+   "title": "Add a `click.ByteSize` parameter type",
+   "blueprint": "bytesize-type",
+   "family": "new parameter type: quantity parsing",
+   "extension_point": "click.types.ParamType subclass + top-level export",
+   "variant": "si-only-floor",
+   "axes": {
+    "unit_system": "si",
+    "bare_number": false,
+    "fractions": "floor",
+    "upper_bound": false,
+    "binary_units_rejected": true
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "patch_added_lines": 46,
+   "fail_to_pass": 25,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 25,
+    "nop_feature_total": 25,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 25,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 30,
+     "killed": 27,
+     "invalid": 0,
+     "score": 0.9,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 554,
+       "op": "negate-if"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 554,
+       "op": "off-by-one"
+      },
+      {
+       "file": "src/click/types.py",
+       "line": 561,
+       "op": "return-none"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 14.7
+  },
+  {
+   "task_id": "click-range-step-a5755f20",
+   "title": "Add a `step` constraint to range types",
+   "blueprint": "range-step",
+   "family": "rule change in an existing type: numeric ranges",
+   "extension_point": "click.types._NumberRangeBase (IntRange / FloatRange)",
+   "variant": "int-reject-describe",
+   "axes": {
+    "types": "IntRange",
+    "clamp_snaps_to_step": false,
+    "step_in_range_description": true
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py"
+   ],
+   "patch_added_lines": 24,
+   "fail_to_pass": 15,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 15,
+    "nop_feature_total": 15,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 15,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 20,
+     "killed": 19,
+     "invalid": 0,
+     "score": 0.95,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 706,
+       "op": "compare"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 10.3
+  },
+  {
+   "task_id": "click-range-step-f184f0cc",
+   "title": "Add a `step` constraint to range types",
+   "blueprint": "range-step",
+   "family": "rule change in an existing type: numeric ranges",
+   "extension_point": "click.types._NumberRangeBase (IntRange / FloatRange)",
+   "variant": "int-clamp-snaps-down",
+   "axes": {
+    "types": "IntRange",
+    "clamp_snaps_to_step": true,
+    "step_in_range_description": false
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/types.py"
+   ],
+   "patch_added_lines": 20,
+   "fail_to_pass": 20,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 20,
+    "nop_feature_total": 20,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 20,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 20,
+     "killed": 19,
+     "invalid": 0,
+     "score": 0.95,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 706,
+       "op": "compare"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 10.4
+  },
+  {
+   "task_id": "click-range-step-0108da9c",
+   "title": "Add a `step` constraint to range types",
+   "blueprint": "range-step",
+   "family": "rule change in an existing type: numeric ranges",
+   "extension_point": "click.types._NumberRangeBase (IntRange / FloatRange)",
+   "variant": "int-and-float-reject",
+   "axes": {
+    "types": "IntRange+FloatRange",
+    "clamp_snaps_to_step": false,
+    "step_in_range_description": true
+   },
+   "difficulty": "hard",
+   "touched_files": [
+    "src/click/types.py"
+   ],
+   "patch_added_lines": 26,
+   "fail_to_pass": 21,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 21,
+    "nop_feature_total": 21,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 21,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 20,
+     "killed": 19,
+     "invalid": 0,
+     "score": 0.95,
+     "survivors": [
+      {
+       "file": "src/click/types.py",
+       "line": 706,
+       "op": "compare"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 10.8
+  },
+  {
+   "task_id": "click-option-relations-992d0433",
+   "title": "Add `conflicts_with` to `click.Option`",
+   "blueprint": "option-relations",
+   "family": "parser interaction: cross-option constraints",
+   "extension_point": "click.core.Option.__init__ + Command.parse_args",
+   "variant": "conflicts-cli-and-env",
+   "axes": {
+    "conflicts_with": true,
+    "requires": false,
+    "explicit_sources": "commandline+environment"
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 38,
+   "fail_to_pass": 9,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 9,
+    "nop_feature_total": 9,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 9,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 20,
+     "killed": 18,
+     "invalid": 0,
+     "score": 0.9,
+     "survivors": [
+      {
+       "file": "src/click/core.py",
+       "line": 3722,
+       "op": "string"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 3722,
+       "op": "string"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 11.9
+  },
+  {
+   "task_id": "click-option-relations-aa9a64bf",
+   "title": "Add `requires` to `click.Option`",
+   "blueprint": "option-relations",
+   "family": "parser interaction: cross-option constraints",
+   "extension_point": "click.core.Option.__init__ + Command.parse_args",
+   "variant": "requires-cli-only",
+   "axes": {
+    "conflicts_with": false,
+    "requires": true,
+    "explicit_sources": "commandline"
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 38,
+   "fail_to_pass": 8,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 8,
+    "nop_feature_total": 8,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 8,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 22,
+     "killed": 20,
+     "invalid": 0,
+     "score": 0.909,
+     "survivors": [
+      {
+       "file": "src/click/core.py",
+       "line": 3722,
+       "op": "string"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 3722,
+       "op": "string"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 13.1
+  },
+  {
+   "task_id": "click-option-relations-7c4b239f",
+   "title": "Add `conflicts_with and requires` to `click.Option`",
+   "blueprint": "option-relations",
+   "family": "parser interaction: cross-option constraints",
+   "extension_point": "click.core.Option.__init__ + Command.parse_args",
+   "variant": "both-cli-env-prompt",
+   "axes": {
+    "conflicts_with": true,
+    "requires": true,
+    "explicit_sources": "commandline+environment+prompt"
+   },
+   "difficulty": "hard",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 48,
+   "fail_to_pass": 16,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 16,
+    "nop_feature_total": 16,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 16,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 26,
+     "killed": 24,
+     "invalid": 0,
+     "score": 0.923,
+     "survivors": [
+      {
+       "file": "src/click/core.py",
+       "line": 3723,
+       "op": "string"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 3723,
+       "op": "string"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 15.3
+  },
+  {
+   "task_id": "click-command-aliases-fe278a81",
+   "title": "Add command aliases to `click.Group`",
+   "blueprint": "command-aliases",
+   "family": "dispatch: subcommand resolution",
+   "extension_point": "click.core.Command.__init__ + Group.add_command/get_command/resolve_command/format_commands",
+   "variant": "shown-in-help-canonical-name",
+   "axes": {
+    "help_display": "inline",
+    "invoked_name": "canonical",
+    "suggest_aliases_on_typo": false
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 25,
+   "fail_to_pass": 15,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 15,
+    "nop_feature_total": 15,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 15,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 30,
+     "killed": 26,
+     "invalid": 0,
+     "score": 0.867,
+     "survivors": [
+      {
+       "file": "src/click/core.py",
+       "line": 1821,
+       "op": "string"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 1821,
+       "op": "string"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 2018,
+       "op": "string"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 2131,
+       "op": "boolop"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 16.3
+  },
+  {
+   "task_id": "click-command-aliases-b452a86a",
+   "title": "Add command aliases to `click.Group`",
+   "blueprint": "command-aliases",
+   "family": "dispatch: subcommand resolution",
+   "extension_point": "click.core.Command.__init__ + Group.add_command/get_command/resolve_command/format_commands",
+   "variant": "hidden-in-help-suggested",
+   "axes": {
+    "help_display": "hidden",
+    "invoked_name": "as typed",
+    "suggest_aliases_on_typo": true
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 22,
+   "fail_to_pass": 15,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 15,
+    "nop_feature_total": 15,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 15,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 22,
+     "killed": 20,
+     "invalid": 0,
+     "score": 0.909,
+     "survivors": [
+      {
+       "file": "src/click/core.py",
+       "line": 1821,
+       "op": "string"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 1821,
+       "op": "string"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 12.9
+  },
+  {
+   "task_id": "click-command-aliases-dbf15a79",
+   "title": "Add command aliases to `click.Group`",
+   "blueprint": "command-aliases",
+   "family": "dispatch: subcommand resolution",
+   "extension_point": "click.core.Command.__init__ + Group.add_command/get_command/resolve_command/format_commands",
+   "variant": "separate-column-canonical-suggested",
+   "axes": {
+    "help_display": "suffix",
+    "invoked_name": "canonical",
+    "suggest_aliases_on_typo": true
+   },
+   "difficulty": "hard",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 29,
+   "fail_to_pass": 15,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 15,
+    "nop_feature_total": 15,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 15,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 30,
+     "killed": 26,
+     "invalid": 0,
+     "score": 0.867,
+     "survivors": [
+      {
+       "file": "src/click/core.py",
+       "line": 1821,
+       "op": "string"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 1821,
+       "op": "string"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 2018,
+       "op": "string"
+      },
+      {
+       "file": "src/click/core.py",
+       "line": 2134,
+       "op": "boolop"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 17.8
+  },
+  {
+   "task_id": "click-command-abbreviations-5c66d0d2",
+   "title": "Allow unique-prefix abbreviations of subcommands",
+   "blueprint": "command-abbreviations",
+   "family": "dispatch: subcommand resolution",
+   "extension_point": "click.core.Group.__init__ + Group.resolve_command",
+   "variant": "any-prefix-hidden-excluded",
+   "axes": {
+    "min_prefix": 1,
+    "hidden_commands_abbreviable": false
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 25,
+   "fail_to_pass": 11,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 11,
+    "nop_feature_total": 11,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 11,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 25,
+     "killed": 24,
+     "invalid": 0,
+     "score": 0.96,
+     "survivors": [
+      {
+       "file": "src/click/core.py",
+       "line": 2120,
+       "op": "compare"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 12.5
+  },
+  {
+   "task_id": "click-command-abbreviations-d78b30e5",
+   "title": "Allow unique-prefix abbreviations of subcommands",
+   "blueprint": "command-abbreviations",
+   "family": "dispatch: subcommand resolution",
+   "extension_point": "click.core.Group.__init__ + Group.resolve_command",
+   "variant": "min3-prefix-hidden-included",
+   "axes": {
+    "min_prefix": 3,
+    "hidden_commands_abbreviable": true
+   },
+   "difficulty": "medium",
+   "touched_files": [
+    "src/click/core.py"
+   ],
+   "patch_added_lines": 25,
+   "fail_to_pass": 11,
+   "pass_to_pass": 2410,
+   "validation": {
+    "nop_feature_failing": 11,
+    "nop_feature_total": 11,
+    "nop_collection_error": false,
+    "oracle_feature_passing": 11,
+    "oracle_regressions_passing": 2410,
+    "oracle_repeat_identical": true,
+    "mutation": {
+     "total": 23,
+     "killed": 22,
+     "invalid": 0,
+     "score": 0.957,
+     "survivors": [
+      {
+       "file": "src/click/core.py",
+       "line": 2120,
+       "op": "compare"
+      }
+     ]
+    },
+    "expected_reward_nop": 0.0,
+    "expected_reward_oracle": 1.0
+   },
+   "seconds": 12.0
+  }
+ ],
+ "rejected": [],
+ "timings": {
+  "baseline": 11.5,
+  "total": 247.5
+ }
+}

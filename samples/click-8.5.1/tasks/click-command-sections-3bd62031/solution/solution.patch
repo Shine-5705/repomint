@@ -1,0 +1,40 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..edb18cd 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        section: str | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1077,8 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: Heading under which a parent group lists this command in its help.
++        self.section = section
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -2000,8 +2003,16 @@ class Group(Command):
+                 rows.append((subcommand, help))
+ 
+             if rows:
+-                with formatter.section(_("Commands")):
+-                    formatter.write_dl(rows)
++                groups: dict[str | None, list[tuple[str, str]]] = {}
++                for (_name, cmd), row in zip(commands, rows):
++                    groups.setdefault(getattr(cmd, "section", None) or None, []).append(row)
++                names = sorted(n for n in groups if n is not None)
++                if None in groups:
++                    names.append(None)
++                for section in names:
++                    title = _("Commands") if len(groups) == 1 else _("Other Commands") if section is None else section
++                    with formatter.section(title):
++                        formatter.write_dl(groups[section])
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:

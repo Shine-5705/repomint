@@ -6,8 +6,9 @@ import random
 from .base import TEST_HEADER, Blueprint, Edit, Variant
 
 PRESETS = [
-    dict(slug="any-prefix-hidden-excluded", min_len=1, include_hidden=False),
-    dict(slug="min3-prefix-hidden-included", min_len=3, include_hidden=True),
+    dict(slug="any-prefix-hidden-excluded", min_len=1, include_hidden=False, ci=False),
+    dict(slug="min3-prefix-hidden-included", min_len=3, include_hidden=True, ci=False),
+    dict(slug="min2-caseless-hidden-excluded", min_len=2, include_hidden=False, ci=True),
 ]
 
 
@@ -18,12 +19,14 @@ class AbbreviationBlueprint(Blueprint):
 
     def variants(self, rng: random.Random) -> list[Variant]:
         return [Variant(self.name, self.family, p["slug"], "Allow unique-prefix abbreviations of subcommands", dict(p),
-                        axes={"min_prefix": p["min_len"], "hidden_commands_abbreviable": p["include_hidden"]},
-                        difficulty="medium") for p in PRESETS]
+                        axes={"min_prefix": p["min_len"], "hidden_commands_abbreviable": p["include_hidden"],
+                              "case_insensitive_prefix": p["ci"]},
+                        difficulty="hard" if p["ci"] else "medium") for p in PRESETS]
 
     def edits(self, v: Variant) -> list[Edit]:
         p = v.params
         hidden = "" if p["include_hidden"] else " and not c.hidden"
+        cond = "name.lower().startswith(cmd_name.lower())" if p["ci"] else "name.startswith(cmd_name)"
         return [
             Edit("src/click/core.py",
                  "        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n        super().__init__(name, **kwargs)\n",
@@ -44,7 +47,7 @@ class AbbreviationBlueprint(Blueprint):
         ):
             matches = []
             for name in self.list_commands(ctx):
-                if name.startswith(cmd_name):
+                if {cond}:
                     c = self.get_command(ctx, name)
                     if c is not None{hidden}:
                         matches.append(name)
@@ -76,6 +79,7 @@ prefix is unambiguous. Add this as an opt-in feature of `click.Group`.
    of exactly one candidate command name selects that command. Tokens that look like options (start
    with `-`) are never treated as abbreviations.
 3. Candidates are the names returned by `list_commands`; {"hidden commands are **not** candidates" if not p["include_hidden"] else "hidden commands **are** candidates too"}.
+   {"Prefix matching is **case-insensitive** (`STAT` and `Stat` select `status`); the error message shows the token as typed." if p["ci"] else "Prefix matching is **case-sensitive** (`STAT` does not select `status`)."}
 4. An exact name match always wins over prefix matching (`stat` selects a command named `stat` even
    if `status` exists).
 5. If the prefix matches more than one candidate, fail with a usage error (exit code 2):
@@ -189,12 +193,35 @@ def test_short_prefix_rule():
     assert result.exit_code == {0 if n == 1 and not p["include_hidden"] else 2}, result.output
 '''
         if n > 1:
+            short = "deploy"[: n - 1]
             src += f'''
 
 def test_prefix_below_minimum_is_unknown():
-    result = run(make_cli(), ["de"])
+    result = run(make_cli(), ["{short}"])
     assert result.exit_code == 2
-    assert "No such command 'de'." in result.output
+    assert "No such command '{short}'." in result.output
+'''
+        if p["ci"]:
+            src += '''
+
+def test_prefix_case_insensitive():
+    assert run(make_cli(), ["STAT"]).output.strip() == "status status status"
+    assert run(make_cli(), ["Dep"]).output.strip() == "deploy"
+
+
+def test_ambiguous_case_insensitive_keeps_token():
+    result = run(make_cli(), ["STA"])
+    assert result.exit_code == 2
+    assert "Ambiguous command 'STA': could be start, status." in result.output
+'''
+        else:
+            src += '''
+
+def test_prefix_case_sensitive():
+    assert run(make_cli(), ["stat"]).output.strip() == "status status status"
+    result = run(make_cli(), ["STAT"])
+    assert result.exit_code == 2
+    assert "No such command 'STAT'." in result.output
 '''
         src += f'''
 
