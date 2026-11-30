@@ -7,7 +7,7 @@ from .base import TEST_HEADER, Blueprint, Edit, Variant
 
 PRESETS = [
     dict(slug="exact-aliases-hidden", follow_case=False, in_errors=False, complete=False),
-    dict(slug="case-following-listed-completed", follow_case=True, in_errors=True, complete=True),
+    dict(slug="case-following-listed-not-completed", follow_case=True, in_errors=True, complete=False),
     dict(slug="case-following-completed-only", follow_case=True, in_errors=False, complete=True),
 ]
 INIT = ("    def __init__(\n        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True\n    ) -> None:\n"

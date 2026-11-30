@@ -82,6 +82,6 @@ def _complete(choice, incomplete):
 
 def test_completion():
     choice = click.Choice(["development", "production"], aliases=ALIASES)
-    assert _complete(choice, "d") == ['development', 'dev']
-    assert _complete(choice, "pro") == ['production', 'prod']
+    assert _complete(choice, "d") == ['development']
+    assert _complete(choice, "pro") == ['production']
     assert _complete(choice, "x") == []

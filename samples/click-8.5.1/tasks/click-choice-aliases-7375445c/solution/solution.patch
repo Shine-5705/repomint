@@ -1,5 +1,5 @@
 diff --git a/src/click/types.py b/src/click/types.py
-index b6e98a9..3739b85 100644
+index b6e98a9..8de6393 100644
 --- a/src/click/types.py
 +++ b/src/click/types.py
 @@ -373,10 +373,21 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
@@ -47,17 +47,3 @@ index b6e98a9..3739b85 100644
          return ngettext(
              "{value!r} is not {choice}.",
              "{value!r} is not one of {choices}.",
-@@ -512,7 +531,12 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
-             incomplete = incomplete.lower()
-             matched = (c for c in str_choices if c.lower().startswith(incomplete))
- 
--        return [CompletionItem(c) for c in matched]
-+        items = [CompletionItem(c) for c in matched]
-+        for alias in self.aliases:
-+            text = alias if self.case_sensitive else alias.lower()
-+            if text.startswith(incomplete):
-+                items.append(CompletionItem(alias))
-+        return items
- 
- 
- class DateTimeInfoDict(ParamTypeInfoDict):

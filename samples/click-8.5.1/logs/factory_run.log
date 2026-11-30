@@ -14,10 +14,10 @@ baseline cf19179e8e2f: 2410 stable passing, 0 flaky, 49 not passing in this envi
 [range-step] click.types._NumberRangeBase (IntRange / FloatRange)
   + click-range-step-a5755f20  F2P=15  mutants killed 19/20
   + click-range-step-f184f0cc  F2P=20  mutants killed 19/20
-  + click-range-step-0108da9c  F2P=21  mutants killed 19/20
+  + click-range-step-5fdb2add  F2P=20  mutants killed 15/16
 [choice-aliases] click.types.Choice (init, convert, errors, completion)
   + click-choice-aliases-afef94d5  F2P=11  mutants killed 12/13
-  + click-choice-aliases-3eb0ef71  F2P=12  mutants killed 17/18
+  + click-choice-aliases-7375445c  F2P=12  mutants killed 14/15
   + click-choice-aliases-15745212  F2P=12  mutants killed 15/16
 [option-relations] click.core.Option.__init__ + Command.parse_args
   + click-option-relations-992d0433  F2P=9  mutants killed 18/20
@@ -35,4 +35,4 @@ baseline cf19179e8e2f: 2410 stable passing, 0 flaky, 49 not passing in this envi
   + click-command-sections-1c239fce  F2P=8  mutants killed 11/11
   + click-command-sections-3bd62031  F2P=8  mutants killed 12/12
   + click-command-sections-51fee004  F2P=10  mutants killed 14/14
-27 task packages -> /workspace/repomint-work/fall2/tasks; 0 rejected
+27 task packages -> /workspace/repomint-work/fall3/tasks; 0 rejected

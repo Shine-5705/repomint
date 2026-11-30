@@ -10,7 +10,7 @@ accept aliases that map to a canonical choice.
 3. `convert` returns the alias target when the input is a string that matches an alias. A normal choice match is tried first, so choices always win.
 4. Alias matching follows the same normalization as choices: `ctx.token_normalize_func` and `case_sensitive=False` apply to aliases too.
 5. The invalid-choice error message lists the aliases after the choices: the text ` (aliases: 'x', 'y')` (aliases in insertion order, shown with `repr`) is appended to the list of choices, so the message reads `'z' is not one of 'a', 'b' (aliases: 'x', 'y').`
-6. Shell completion offers matching aliases after the matching choices (prefix match, case-insensitive when `case_sensitive=False`).
+6. Shell completion is unchanged: only real choices are offered.
 7. Without aliases, `Choice` behaves exactly as before.
 
 Existing behaviour must not change; all existing tests must keep passing. Only changes under `src/`

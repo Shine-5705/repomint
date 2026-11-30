@@ -8,7 +8,7 @@ from .base import TEST_HEADER, Blueprint, Edit, Variant
 PRESETS = [
     dict(slug="int-reject-describe", types=("IntRange",), snap=False, describe=True),
     dict(slug="int-clamp-snaps-down", types=("IntRange",), snap=True, describe=False),
-    dict(slug="int-and-float-reject", types=("IntRange", "FloatRange"), snap=False, describe=True),
+    dict(slug="int-and-float-reject-silent", types=("IntRange", "FloatRange"), snap=False, describe=False),
 ]
 
 BASE_INIT = ("        max_open: bool = False,\n        clamp: bool = False,\n    ) -> None:\n        self.min = min\n"

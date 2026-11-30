@@ -14,29 +14,29 @@
   "get_metavar",
   "lookup"
  ],
- "edit_sites_total": 81,
+ "edit_sites_total": 79,
  "distinct_axis_settings": 27,
- "instruction_jaccard_within_blueprint_mean": 0.884,
- "instruction_jaccard_across_blueprints_mean": 0.32,
+ "instruction_jaccard_within_blueprint_mean": 0.882,
+ "instruction_jaccard_across_blueprints_mean": 0.319,
  "instruction_jaccard_max_any_pair": 0.994,
- "instruction_lines_differing_within_blueprint_mean": 0.313,
- "instruction_lines_differing_within_blueprint_min": 0.125,
- "patch_jaccard_within_blueprint_mean": 0.693,
- "patch_jaccard_across_blueprints_mean": 0.027,
+ "instruction_lines_differing_within_blueprint_mean": 0.314,
+ "instruction_lines_differing_within_blueprint_min": 0.148,
+ "patch_jaccard_within_blueprint_mean": 0.689,
+ "patch_jaccard_across_blueprints_mean": 0.028,
  "tier_counts": {
   "hard": 9,
   "medium": 9,
   "easy": 9
  },
- "mutants_evaluated": 600,
- "mutants_with_partial_credit": 535,
- "mutant_feature_share_mean": 0.65,
+ "mutants_evaluated": 593,
+ "mutants_with_partial_credit": 528,
+ "mutant_feature_share_mean": 0.647,
  "tasks_detail": {
   "click-bytesize-type-2b142042": {
    "blueprint": "bytesize-type",
    "authored": "medium",
    "tier": "hard",
-   "complexity": 3.55,
+   "complexity": 3.62,
    "added_lines": 46,
    "edit_sites": 2,
    "files": [
@@ -55,7 +55,7 @@
    "blueprint": "bytesize-type",
    "authored": "medium",
    "tier": "hard",
-   "complexity": 2.85,
+   "complexity": 2.91,
    "added_lines": 43,
    "edit_sites": 2,
    "files": [
@@ -74,7 +74,7 @@
    "blueprint": "bytesize-type",
    "authored": "medium",
    "tier": "hard",
-   "complexity": 3.42,
+   "complexity": 3.49,
    "added_lines": 44,
    "edit_sites": 2,
    "files": [
@@ -93,7 +93,7 @@
    "blueprint": "choice-aliases",
    "authored": "medium",
    "tier": "medium",
-   "complexity": -1.86,
+   "complexity": -1.75,
    "added_lines": 22,
    "edit_sites": 3,
    "files": [
@@ -103,13 +103,13 @@
    "requirements": 7,
    "f2p": 12
   },
-  "click-choice-aliases-3eb0ef71": {
+  "click-choice-aliases-7375445c": {
    "blueprint": "choice-aliases",
    "authored": "medium",
    "tier": "medium",
-   "complexity": -0.73,
-   "added_lines": 26,
-   "edit_sites": 4,
+   "complexity": -1.88,
+   "added_lines": 20,
+   "edit_sites": 3,
    "files": [
     "src/click/types.py"
    ],
@@ -121,7 +121,7 @@
    "blueprint": "choice-aliases",
    "authored": "easy",
    "tier": "easy",
-   "complexity": -3.29,
+   "complexity": -3.19,
    "added_lines": 16,
    "edit_sites": 2,
    "files": [
@@ -135,7 +135,7 @@
    "blueprint": "command-abbreviations",
    "authored": "hard",
    "tier": "easy",
-   "complexity": -2.37,
+   "complexity": -2.29,
    "added_lines": 25,
    "edit_sites": 2,
    "files": [
@@ -149,7 +149,7 @@
    "blueprint": "command-abbreviations",
    "authored": "medium",
    "tier": "easy",
-   "complexity": -2.53,
+   "complexity": -2.44,
    "added_lines": 25,
    "edit_sites": 2,
    "files": [
@@ -163,7 +163,7 @@
    "blueprint": "command-abbreviations",
    "authored": "medium",
    "tier": "easy",
-   "complexity": -2.53,
+   "complexity": -2.44,
    "added_lines": 25,
    "edit_sites": 2,
    "files": [
@@ -177,7 +177,7 @@
    "blueprint": "command-aliases",
    "authored": "medium",
    "tier": "medium",
-   "complexity": -0.17,
+   "complexity": 0.0,
    "added_lines": 22,
    "edit_sites": 5,
    "files": [
@@ -191,7 +191,7 @@
    "blueprint": "command-aliases",
    "authored": "hard",
    "tier": "medium",
-   "complexity": 1.17,
+   "complexity": 1.36,
    "added_lines": 29,
    "edit_sites": 6,
    "files": [
@@ -205,7 +205,7 @@
    "blueprint": "command-aliases",
    "authored": "medium",
    "tier": "medium",
-   "complexity": 0.9,
+   "complexity": 1.09,
    "added_lines": 25,
    "edit_sites": 6,
    "files": [
@@ -219,7 +219,7 @@
    "blueprint": "command-sections",
    "authored": "medium",
    "tier": "easy",
-   "complexity": -3.6,
+   "complexity": -3.48,
    "added_lines": 13,
    "edit_sites": 3,
    "files": [
@@ -233,7 +233,7 @@
    "blueprint": "command-sections",
    "authored": "medium",
    "tier": "easy",
-   "complexity": -3.6,
+   "complexity": -3.48,
    "added_lines": 13,
    "edit_sites": 3,
    "files": [
@@ -246,8 +246,8 @@
   "click-command-sections-51fee004": {
    "blueprint": "command-sections",
    "authored": "hard",
-   "tier": "easy",
-   "complexity": -2.15,
+   "tier": "medium",
+   "complexity": -2.01,
    "added_lines": 17,
    "edit_sites": 4,
    "files": [
@@ -261,7 +261,7 @@
    "blueprint": "duration-type",
    "authored": "medium",
    "tier": "hard",
-   "complexity": 4.29,
+   "complexity": 4.36,
    "added_lines": 65,
    "edit_sites": 3,
    "files": [
@@ -280,7 +280,7 @@
    "blueprint": "duration-type",
    "authored": "hard",
    "tier": "hard",
-   "complexity": 4.85,
+   "complexity": 4.91,
    "added_lines": 68,
    "edit_sites": 3,
    "files": [
@@ -299,7 +299,7 @@
    "blueprint": "duration-type",
    "authored": "medium",
    "tier": "hard",
-   "complexity": 3.64,
+   "complexity": 3.72,
    "added_lines": 60,
    "edit_sites": 3,
    "files": [
@@ -318,7 +318,7 @@
    "blueprint": "keyvalue-type",
    "authored": "medium",
    "tier": "hard",
-   "complexity": 3.28,
+   "complexity": 3.35,
    "added_lines": 38,
    "edit_sites": 2,
    "files": [
@@ -337,7 +337,7 @@
    "blueprint": "keyvalue-type",
    "authored": "easy",
    "tier": "hard",
-   "complexity": 2.39,
+   "complexity": 2.47,
    "added_lines": 27,
    "edit_sites": 2,
    "files": [
@@ -356,7 +356,7 @@
    "blueprint": "keyvalue-type",
    "authored": "medium",
    "tier": "hard",
-   "complexity": 3.4,
+   "complexity": 3.46,
    "added_lines": 42,
    "edit_sites": 2,
    "files": [
@@ -375,7 +375,7 @@
    "blueprint": "option-relations",
    "authored": "hard",
    "tier": "medium",
-   "complexity": -1.01,
+   "complexity": -0.93,
    "added_lines": 48,
    "edit_sites": 3,
    "files": [
@@ -393,7 +393,7 @@
    "blueprint": "option-relations",
    "authored": "medium",
    "tier": "easy",
-   "complexity": -2.78,
+   "complexity": -2.69,
    "added_lines": 38,
    "edit_sites": 3,
    "files": [
@@ -411,7 +411,7 @@
    "blueprint": "option-relations",
    "authored": "medium",
    "tier": "easy",
-   "complexity": -2.94,
+   "complexity": -2.85,
    "added_lines": 38,
    "edit_sites": 3,
    "files": [
@@ -425,27 +425,25 @@
    "requirements": 4,
    "f2p": 8
   },
-  "click-range-step-0108da9c": {
+  "click-range-step-5fdb2add": {
    "blueprint": "range-step",
    "authored": "hard",
    "tier": "medium",
-   "complexity": -0.33,
-   "added_lines": 26,
-   "edit_sites": 4,
+   "complexity": -1.64,
+   "added_lines": 20,
+   "edit_sites": 3,
    "files": [
     "src/click/types.py"
    ],
-   "defines": [
-    "_describe_bounds"
-   ],
+   "defines": [],
    "requirements": 5,
-   "f2p": 21
+   "f2p": 20
   },
   "click-range-step-a5755f20": {
    "blueprint": "range-step",
    "authored": "medium",
    "tier": "medium",
-   "complexity": -1.76,
+   "complexity": -1.65,
    "added_lines": 24,
    "edit_sites": 3,
    "files": [
@@ -460,8 +458,8 @@
   "click-range-step-f184f0cc": {
    "blueprint": "range-step",
    "authored": "medium",
-   "tier": "medium",
-   "complexity": -2.11,
+   "tier": "easy",
+   "complexity": -2.02,
    "added_lines": 20,
    "edit_sites": 2,
    "files": [

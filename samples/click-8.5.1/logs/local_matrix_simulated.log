@@ -2,7 +2,7 @@ OK  click-bytesize-type-2b142042                     nop=0.0 oracle=1.0
 OK  click-bytesize-type-b2749b0a                     nop=0.0 oracle=1.0
 OK  click-bytesize-type-fced2bcd                     nop=0.0 oracle=1.0
 OK  click-choice-aliases-15745212                    nop=0.0 oracle=1.0
-OK  click-choice-aliases-3eb0ef71                    nop=0.0 oracle=1.0
+OK  click-choice-aliases-7375445c                    nop=0.0 oracle=1.0
 OK  click-choice-aliases-afef94d5                    nop=0.0 oracle=1.0
 OK  click-command-abbreviations-239345b5             nop=0.0 oracle=1.0
 OK  click-command-abbreviations-7bb6bbc2             nop=0.0 oracle=1.0
@@ -22,7 +22,7 @@ OK  click-keyvalue-type-9c61059e                     nop=0.0 oracle=1.0
 OK  click-option-relations-7c4b239f                  nop=0.0 oracle=1.0
 OK  click-option-relations-992d0433                  nop=0.0 oracle=1.0
 OK  click-option-relations-aa9a64bf                  nop=0.0 oracle=1.0
-OK  click-range-step-0108da9c                        nop=0.0 oracle=1.0
+OK  click-range-step-5fdb2add                        nop=0.0 oracle=1.0
 OK  click-range-step-a5755f20                        nop=0.0 oracle=1.0
 OK  click-range-step-f184f0cc                        nop=0.0 oracle=1.0
 27/27 tasks: nop == 0.0 and oracle == 1.0

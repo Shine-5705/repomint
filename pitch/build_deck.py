@@ -20,6 +20,12 @@ killed = sum(t["validation"]["mutation"]["killed"] for t in tasks)
 total = sum(t["validation"]["mutation"]["total"] for t in tasks)
 SCORE = f"{killed / total:.1%}"
 N = len(tasks)
+NB = len({t["blueprint"] for t in tasks})
+NF = len({t["family"] for t in tasks})
+P2P = rep["baseline"]["stable_passing"]
+DIV = json.loads((ROOT / "samples/click-8.5.1/logs/diversity.json").read_text())
+TEAM = "TheAdaply"
+EX = next(t for t in tasks if t["blueprint"] == "command-abbreviations" and t["variant"] == "any-prefix-hidden-excluded")
 CI = sys.argv[3] if len(sys.argv) > 3 else "Docker run: GitHub Actions harbor-validate workflow"
 
 INK, MUTED, BLUE, ORANGE, LIGHT = (RGBColor(0x0F, 0x10, 0x16), RGBColor(0x55, 0x5B, 0x66), RGBColor(0x1F, 0x5F, 0xAD),
@@ -103,7 +109,7 @@ def body_shape(slide, x, y, w, h):
 
 # ---- 1 title ---------------------------------------------------------------------------------------------
 s = S[0]
-vals = {"Team Name": "RepoMint", "Team Leader Name": "Shine Gupta",
+vals = {"Team Name": TEAM, "Team Leader Name": "Shine Gupta",
         "Problem Statement": "Track 1 - Coding Task Factory (pallets/click)"}
 for sh in text_shapes(s):
     key = sh.text_frame.text.split(":")[0].strip()
@@ -118,14 +124,15 @@ shapes[1].left, shapes[1].top, shapes[1].width, shapes[1].height = Inches(0.45),
 set_lines(shapes[1], [
     "RepoMint is a task factory: point it at a clone of pallets/click 8.5.1 and it generates realistic "
     "feature-development tasks for evaluating AI coding systems.",
-    "Each task asks for new behaviour that does not exist upstream - a new parameter type, a rule change in an "
-    "existing type, cross-option constraints, or new subcommand dispatch - on the real, unmodified release commit.",
+    f"Each task asks for new behaviour that does not exist upstream - new parameter types, rule changes in "
+    f"existing types, cross-option constraints, subcommand dispatch, help layout ({NF} families) - on the real, "
+    "unmodified release commit.",
     "Every task ships as a Harbor 0.25 package: instruction, reference patch, hidden feature tests, the full "
     "regression suite, a Dockerfile pinned to the base commit and a grader.",
     "Nothing ships unless it is proven: feature tests fail without the feature, pass with it, regressions stay "
     "green and mutants of the reference are caught.",
 ], size=13, space=8)
-for i, (big, small) in enumerate([(str(N), "validated task packages"), ("6", "feature blueprints"),
+for i, (big, small) in enumerate([(str(N), "validated task packages"), (str(NB), f"blueprints, {NF} families"),
                                   (SCORE, "mutants killed")]):
     box(s, 6.45, 1.45 + i * 1.25, 3.1, 1.1, [(big, True), small], size=13, fill=LIGHT, anchor=MSO_ANCHOR.MIDDLE)
     s.shapes[-1].text_frame.paragraphs[0].runs[0].font.size = Pt(30)
@@ -143,9 +150,10 @@ set_lines(sh, [
     "rules (units, sources, help rendering, prefix length...) and renders requirements, reference code and "
     "oracle-derived tests from the same parameters.",
     ("USP", True),
-    "Proof per task, not trust: nop fails, oracle passes twice, 2,410 regressions pass, mutation score >= 60 % "
-    f"(achieved {SCORE}). Byte-identical regeneration, explicit rejection reasons, and a separate no-network "
-    "verifier container so solvers cannot game the tests.",
+    f"Proof per task, not trust: nop fails, oracle passes twice, {P2P:,} regressions pass, mutation score >= 60 % "
+    f"(achieved {SCORE}). Graded reward: {DIV['mutants_with_partial_credit']} of {DIV['mutants_evaluated']} "
+    "mutants earn partial credit. Byte-identical regeneration, explicit rejection reasons, and a separate "
+    "no-network verifier container so solvers cannot game the tests.",
 ], size=13, space=5)
 
 # ---- 4 features -------------------------------------------------------------------------------------------
@@ -158,25 +166,31 @@ set_lines(sh, [
     "Anchored, applicability-checked reference edits -> solution.patch",
     "Validation gates with named rejection reasons",
     "AST mutation testing on the added lines",
+    f"Measured diversity + difficulty tiers ({DIV['tier_counts'].get('easy', 0)} easy / "
+    f"{DIV['tier_counts'].get('medium', 0)} medium / {DIV['tier_counts'].get('hard', 0)} hard)",
     "CI: Harbor nop/oracle in Docker; determinism check; Dockerised pipeline",
 ], size=12, space=5)
 rows = [("Blueprint", "Variants differ in"),
         ("Duration type", "units, compound, bare number, max"),
         ("ByteSize type", "SI / IEC, fractions, max"),
+        ("KeyValue type", "separator, value type, key rules"),
         ("Range step", "types, clamp snapping, help"),
+        ("Choice aliases", "case rule, errors, completion"),
         ("Option relations", "constraint, value sources"),
         ("Command aliases", "help display, invoked name"),
-        ("Abbreviations", "min prefix, hidden cmds")]
-tbl = s.shapes.add_table(len(rows), 2, Inches(4.8), Inches(1.0), Inches(4.85), Inches(3.9)).table
+        ("Abbreviations", "min prefix, hidden, case"),
+        ("Command sections", "order, default section")]
+tbl = s.shapes.add_table(len(rows), 2, Inches(4.8), Inches(0.95), Inches(4.85), Inches(4.0)).table
 tbl.columns[0].width, tbl.columns[1].width = Inches(1.75), Inches(3.1)
 for r, row in enumerate(rows):
     for c, val in enumerate(row):
         cell = tbl.cell(r, c)
         cell.text = val
         p = cell.text_frame.paragraphs[0]
-        p.runs[0].font.size, p.runs[0].font.name = Pt(11), BODY
+        p.runs[0].font.size, p.runs[0].font.name = Pt(10), BODY
         p.runs[0].font.bold = r == 0
         p.runs[0].font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF) if r == 0 else INK
+        cell.margin_top = cell.margin_bottom = Inches(0.03)
         cell.fill.solid(); cell.fill.fore_color.rgb = BLUE if r == 0 else (LIGHT if r % 2 else RGBColor(0xFF, 0xFF, 0xFF))
 
 # ---- 5 process flow ---------------------------------------------------------------------------------------
@@ -198,8 +212,8 @@ box(s, 0.4, 3.45, 9.2, 1.3, [
     ("Any failed gate rejects the variant with a reason, logged in factory_report.json:", True),
     "oracle_fails_feature_tests | nondeterministic_feature_tests | reference_breaks_regressions | "
     "feature_tests_pass_without_feature | weak_tests_mutation_score_below_0.6 | blueprint_not_applicable",
-    "Real example: the first full run rejected all 3 range-step variants (guard tests passed without the feature). "
-    "Tests were tightened; the final run accepts 17/17.",
+    "Real examples: range-step and command-sections variants were rejected (a test passed without the feature); "
+    f"tests were tightened. The final run accepts {N}/{N}.",
 ], size=11, line=MUTED)
 
 # ---- 6 wireframe / package --------------------------------------------------------------------------------
@@ -207,7 +221,7 @@ s = S[5]
 sh = body_shape(s, 0.34, 0.72, 9.3, 0.5)
 set_lines(sh, [("What a generated task looks like (Harbor 0.25.x)", True)], size=16, font=HEAD)
 box(s, 0.4, 1.5, 4.6, 3.6, [
-    "click-command-abbreviations-5c66d0d2/",
+    f"{EX['task_id']}/",
     "  instruction.md      requirements only",
     "  task.toml           base_commit cf19179e..",
     "                      licence, axes, seed",
@@ -218,8 +232,8 @@ box(s, 0.4, 1.5, 4.6, 3.6, [
     "  tests/",
     "    test.sh           -> reward.txt",
     "    test_feature.py   hidden F2P tests",
-    "    fail_to_pass.json (11)",
-    "    pass_to_pass.json (2,410)",
+    f"    fail_to_pass.json ({EX['fail_to_pass']})",
+    f"    pass_to_pass.json ({P2P:,})",
     "    grade.py  results_plugin.py",
 ], size=10, font=MONO, fill=RGBColor(0x10, 0x18, 0x24), color=RGBColor(0xE6, 0xED, 0xF3))
 box(s, 5.2, 1.5, 4.4, 3.6, [
@@ -230,7 +244,7 @@ box(s, 5.2, 1.5, 4.4, 3.6, [
     "3. Hidden commands are not candidates.",
     "5. Ambiguous prefix -> usage error, exit 2: Ambiguous command 'sta': could be start, status.",
     ("Reward", True),
-    "0.0 if any of the 2,410 regression tests fails; otherwise the share of the feature tests that pass.",
+    f"0.0 if any of the {P2P:,} regression tests fails; otherwise the share of the feature tests that pass.",
 ], size=11, line=MUTED)
 
 # ---- 7 architecture ---------------------------------------------------------------------------------------
@@ -238,7 +252,7 @@ s = S[6]
 heading(s, "Architecture")
 box(s, 0.4, 1.4, 2.0, 1.2, [("pallets/click", True), "8.5.1 @ cf19179e\nunmodified clone\n+ venv, pytest 9.2"],
     size=10, fill=LIGHT, line=BLUE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-box(s, 2.8, 1.1, 3.0, 3.2, [("repomint factory", True), "blueprints/ (6)", "  anchors, variants, edits,",
+box(s, 2.8, 1.1, 3.0, 3.2, [("repomint factory", True), f"blueprints/ ({NB})", "  anchors, variants, edits,",
                             "  instruction, tests", "pipeline.py  gates", "mutate.py  AST mutants",
                             "harbor.py  package writer", "runner + results plugin"],
     size=10, fill=RGBColor(0xFD, 0xEB, 0xD8), line=ORANGE, anchor=MSO_ANCHOR.MIDDLE)
@@ -293,11 +307,11 @@ s = S[9]
 sh = body_shape(s, 0.34, 0.72, 9.3, 0.5)
 set_lines(sh, [("Hackathon requirements: where to find each one", True)], size=16, font=HEAD)
 rows = [("Requirement", "Evidence"),
-        ("Supplied repo, verified commit", "click 8.5.1, cf19179e8e2f... (full hash in task.toml); 2,410 tests pass x3"),
-        ("Feature tasks, not bug fixes", "6 blueprints, 17 tasks; features absent from 8.5.1 and main"),
-        (">= 5 distinct tasks", "4 behaviour families; variants differ in rules (axes in task.toml)"),
+        ("Supplied repo, verified commit", f"click 8.5.1, cf19179e8e2f... (full hash in task.toml); {P2P:,} tests pass x3"),
+        ("Feature tasks, not bug fixes", f"{NB} blueprints, {N} tasks; features absent from 8.5.1 and main"),
+        (">= 5 distinct tasks", f"{NF} families; every variant pair differs in >= 2 rule axes; docs/DIVERSITY.md"),
         ("Harbor 0.25 structure", "all 5 parts per task; harbor lint --select ALL: 0 findings"),
-        ("nop 0.0 / oracle 1.0", f"17/17 (local run of test.sh); {CI}"),
+        ("nop 0.0 / oracle 1.0", f"{CI}; local test.sh run {N}/{N}"),
         ("Mutation testing", f"{killed}/{total} mutants killed ({SCORE}); survivors listed per task"),
         ("Runnable code + docs", "github.com/Shine-5705/repomint - README, samples/, logs/")]
 tbl = s.shapes.add_table(len(rows), 2, Inches(0.4), Inches(1.5), Inches(9.2), Inches(3.75)).table

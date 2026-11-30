@@ -9,7 +9,7 @@ Options like `--port-offset` or `--percent` often accept only every *n*-th value
 2. With a step, a value is valid only if `(value - origin)` is a whole multiple of `step`, where `origin` is `min` if given, otherwise `0`. For floats, a difference within `1e-9` of a whole multiple counts as a multiple.
 3. Invalid values fail with a usage error (exit code 2): `<value> is not a multiple of <step> counting from <origin>.` (values formatted with `str()` after conversion, e.g. `7 is not a multiple of 5 counting from 0.`). The range bounds are checked first, so out-of-range values keep the existing range error.
 4. `clamp=True` keeps its existing meaning (only out-of-range values are clamped); an in-range value that is not on a step is still an error.
-5. The range description used in help text, error messages and `repr()` gains a `, step <step>` suffix when a step is set, e.g. `0<=x<=100, step 5`; without a step it is unchanged.
+5. The range description used in help text and errors is unchanged.
 
 Existing behaviour must not change; all existing tests must keep passing. Only changes under `src/`
 are evaluated.

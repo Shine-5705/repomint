@@ -1,3 +1,4 @@
+import itertools
 """Unit tests for the feature factory that do not need a click checkout or Docker."""
 import ast
 import json
@@ -81,6 +82,9 @@ def test_blueprints_render(bp_cls):
     assert len(vs) >= 2
     axes = [json.dumps(v.axes, sort_keys=True) for v in vs]
     assert len(set(axes)) == len(axes), "variants must differ in behaviour axes, not only names"
+    for a, b in itertools.combinations(vs, 2):
+        keys = set(a.axes) | set(b.axes)
+        assert sum(a.axes.get(k) != b.axes.get(k) for k in keys) >= 2, (a.slug, b.slug, "differ in < 2 rule axes")
     for v in vs:
         ast.parse(bp.tests(v))
         assert "## Requirements" in bp.instruction(v)

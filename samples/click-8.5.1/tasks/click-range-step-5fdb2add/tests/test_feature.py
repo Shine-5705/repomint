@@ -68,19 +68,8 @@ def test_clamp_does_not_snap():
     assert run(int_cli(min=0, max=100, step=5, clamp=True), ["--n", "150"]).output.strip() == "100"
 
 
-def test_description_mentions_step():
-    assert click.IntRange(0, 100, step=5)._describe_range() == "0<=x<=100, step 5"
-    assert repr(click.IntRange(0, 100, step=5)) == "<IntRange 0<=x<=100, step 5>"
-    assert click.IntRange(0, 100)._describe_range() == "0<=x<=100"
-
-
-def test_help_shows_step():
-    @click.command()
-    @click.option("--n", type=click.IntRange(0, 100, step=5))
-    def cli(n):
-        pass
-
-    assert "0<=x<=100, step 5" in run(cli, ["--help"]).output
+def test_description_unchanged():
+    assert click.IntRange(0, 100, step=5)._describe_range() == "0<=x<=100"
 
 
 def float_cli(**kw):

@@ -2,11 +2,11 @@ schema_version = "1.4"
 artifacts = [{ source = "/app/src" }]
 
 [task]
-name = "repomint/click-range-step-0108da9c"
+name = "repomint/click-choice-aliases-7375445c"
 version = "1.0.0"
-description = "Add a `step` constraint to range types"
+description = "Add aliases to `click.Choice`"
 authors = [{ name = "RepoMint (generated)" }]
-keywords = ["feature-development", "click", "python", "rule change in an existing type: numeric ranges"]
+keywords = ["feature-development", "click", "python", "rule change in an existing type: choices"]
 
 [metadata]
 repo = "pallets/click"
@@ -17,20 +17,20 @@ repo_license = "BSD-3-Clause"
 task_license = "BSD-3-Clause"
 generator = "RepoMint feature factory"
 generator_version = "0.2.0"
-blueprint = "range-step"
-variant = "int-and-float-reject"
-family = "rule change in an existing type: numeric ranges"
+blueprint = "choice-aliases"
+variant = "case-following-listed-not-completed"
+family = "rule change in an existing type: choices"
 seed = 7
-difficulty = "hard"
+difficulty = "medium"
 category = "software_engineering"
 tags = ["feature", "python", "cli"]
-fail_to_pass_count = 21
+fail_to_pass_count = 12
 pass_to_pass_count = 2410
 
 [metadata.variant_axes]
-types = "IntRange+FloatRange"
-clamp_snaps_to_step = false
-step_in_range_description = true
+aliases_follow_case_sensitive = true
+aliases_in_error_message = true
+aliases_completed = false
 
 [verifier]
 timeout_sec = 900.0

@@ -1,5 +1,5 @@
 diff --git a/src/click/types.py b/src/click/types.py
-index b6e98a9..caae1aa 100644
+index b6e98a9..bceee39 100644
 --- a/src/click/types.py
 +++ b/src/click/types.py
 @@ -646,12 +646,16 @@ class _NumberRangeBase(
@@ -40,20 +40,7 @@ index b6e98a9..caae1aa 100644
          return rv
  
      @abc.abstractmethod
-@@ -716,6 +734,12 @@ class _NumberRangeBase(
- 
-     def _describe_range(self) -> str:
-         """Describe the range for use in help text."""
-+        text = self._describe_bounds()
-+        if self.step is not None:
-+            text = f"{text}, step {self.step}"
-+        return text
-+
-+    def _describe_bounds(self) -> str:
-         if self.min is None:
-             op = "<" if self.max_open else "<="
-             return f"x{op}{self.max}"
-@@ -798,9 +822,10 @@ class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+@@ -798,9 +816,10 @@ class FloatRange(_NumberRangeBase[float, float], FloatParamType):
          min_open: bool = False,
          max_open: bool = False,
          clamp: bool = False,

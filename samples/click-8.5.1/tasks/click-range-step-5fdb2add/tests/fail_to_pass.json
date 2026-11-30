@@ -1,6 +1,6 @@
 [
  "test_feature.py::test_clamp_does_not_snap",
- "test_feature.py::test_description_mentions_step",
+ "test_feature.py::test_description_unchanged",
  "test_feature.py::test_float_off_step[0.25]",
  "test_feature.py::test_float_off_step[1.05]",
  "test_feature.py::test_float_step_attribute",
@@ -8,7 +8,6 @@
  "test_feature.py::test_float_steps[0.5]",
  "test_feature.py::test_float_steps[1.0]",
  "test_feature.py::test_float_steps[2.7]",
- "test_feature.py::test_help_shows_step",
  "test_feature.py::test_multiples_accepted[0]",
  "test_feature.py::test_multiples_accepted[100]",
  "test_feature.py::test_multiples_accepted[35]",
