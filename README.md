@@ -126,7 +126,7 @@ partial reward instead of 0.
 **Docker validation.** `.github/workflows/harbor.yml` builds every task with Harbor 0.25 and runs
 the two official checks (`harbor run -p samples/click-8.5.1/tasks -a nop` and `-a oracle`),
 asserting reward 0.0 and 1.0 per task and uploading all trial logs as an artifact.
-**Result: CI_RESULT_PLACEHOLDER**
+**Result: nop 27/27 tasks reward 0.0, oracle 27/27 tasks reward 1.0, 0 environment errors, `harbor lint --select ALL` clean** — [run 46388887941](https://github.com/Shine-5705/repomint/actions/runs/46388887941) (nop ~6 min, oracle ~6 min on a standard runner; reward lines copied to `samples/click-8.5.1/logs/harbor_docker_ci_rewards.txt`, full trial logs in the run's `harbor-jobs` artifact).
 
 `scripts/simulate_harbor.py` runs each package's own `tests/test.sh` without Docker (container
 paths mapped to a local checkout) for quick checks; it is not a substitute for the Harbor run.
