@@ -98,7 +98,7 @@ patches and tests (same task ids). Full run: ~4 min on one CPU.
 **Docker validation.** `.github/workflows/harbor.yml` builds every task with Harbor 0.25 and runs
 the two official checks (`harbor run -p samples/click-8.5.1/tasks -a nop` and `-a oracle`),
 asserting reward 0.0 and 1.0 per task and uploading all trial logs as an artifact.
-<!-- CI -->
+**Result: nop 17/17 tasks reward 0.0, oracle 17/17 tasks reward 1.0, 0 environment errors** — [run 46371292058](https://github.com/Shine-5705/repomint/actions/runs/46371292058) (copy of the reward lines: `samples/click-8.5.1/logs/harbor_docker_ci_rewards.txt`; full trial logs in the run's `harbor-jobs` artifact).
 
 `scripts/simulate_harbor.py` runs each package's own `tests/test.sh` without Docker (container
 paths mapped to a local checkout) for quick checks; it is not a substitute for the Harbor run.

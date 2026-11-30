@@ -120,6 +120,8 @@ container paths mapped to a local checkout: **17/17 tasks give nop = 0.0 and ora
 The official check runs in GitHub Actions (`.github/workflows/harbor.yml`):
 `harbor run -p samples/click-8.5.1/tasks -a nop|oracle -k 1`, then `scripts/check_harbor_rewards.py`
 asserts reward 0.0/1.0 per trial and uploads all trial logs as the `harbor-jobs` artifact.
+**Docker result: nop 17/17 reward 0.0, oracle 17/17 reward 1.0, no environment errors**
+(run https://github.com/Shine-5705/repomint/actions/runs/46371292058, nop ~4 min, oracle ~3.5 min for 17 tasks).
 
 **Repeatability.** Two full runs from a clean checkout produced byte-identical patches, tests and task
 ids. CI repeats two blueprints on a fresh clone and diffs the result against the committed samples.

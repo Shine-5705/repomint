@@ -12,5 +12,5 @@ Pipeline: Python 3.12 (standard library ast, subprocess, json; PyYAML), git for 
 
 * Challenge: Track 1 — Coding Task Factory
 * GitHub: https://github.com/Shine-5705/repomint
-* Deck PDF: pitch/RepoMint_Innodata_Track1.pdf (template-based)
+* Deck PDF: pitch/RepoMint_Innodata_Track1_DRAFT.pdf (template-based)
 * Demo video: optional; script in pitch/DEMO_SCRIPT.md
