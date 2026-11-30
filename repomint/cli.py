@@ -84,6 +84,14 @@ def cmd_site(a):
     print(json.dumps(s["metrics"], indent=1))
 
 
+def cmd_factory(a):
+    from .factory.pipeline import Factory, Repo
+    repo = Repo(Path(a.repo), a.repo_url, a.python or str(Path(a.repo) / ".rmvenv/bin/python"), a.base_ref)
+    f = Factory(repo, Path(a.out), seed=a.seed, mutant_limit=a.mutants)
+    rep = f.run(only=a.only.split(",") if a.only else None)
+    print(f"{len(rep.tasks)} task packages -> {Path(a.out) / 'tasks'}; {len(rep.rejected)} rejected")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser("repomint", description="Mint validated coding tasks from real repositories.")
     ap.add_argument("--root", default=".", help="directory that target configs' `dir` is relative to")
@@ -97,6 +105,14 @@ def main(argv=None):
     s.set_defaults(fn=cmd_selfcheck)
     w = sub.add_parser("site"); w.add_argument("--out", default="out"); w.add_argument("--site", default="docs")
     w.add_argument("--extra", default=None); w.set_defaults(fn=cmd_site)
+    fa = sub.add_parser("factory", help="generate Harbor feature-development tasks from a repo checkout")
+    fa.add_argument("--repo", required=True, help="local clone checked out at the base commit")
+    fa.add_argument("--repo-url", default="https://github.com/pallets/click.git")
+    fa.add_argument("--base-ref", default="", help="human label for the base commit, e.g. a release tag")
+    fa.add_argument("--python", default=None, help="interpreter with the repo installed (default <repo>/.rmvenv)")
+    fa.add_argument("--out", default="out_factory"); fa.add_argument("--seed", type=int, default=7)
+    fa.add_argument("--mutants", type=int, default=30); fa.add_argument("--only", default="")
+    fa.set_defaults(fn=cmd_factory)
     a = ap.parse_args(argv)
     a.fn(a)
 

@@ -1,0 +1,29 @@
+baseline cf19179e8e2f: 2410 stable passing, 0 flaky, 49 not passing in this environment
+[duration-type] click.types.ParamType subclass + top-level export
+  + click-duration-type-e4159636  F2P=27  mutants killed 29/30
+  + click-duration-type-c8d6d45a  F2P=29  mutants killed 27/30
+  + click-duration-type-d069d941  F2P=28  mutants killed 28/30
+[bytesize-type] click.types.ParamType subclass + top-level export
+  + click-bytesize-type-b2749b0a  F2P=25  mutants killed 26/30
+  + click-bytesize-type-fced2bcd  F2P=25  mutants killed 25/30
+  + click-bytesize-type-2b142042  F2P=25  mutants killed 27/30
+[range-step] click.types._NumberRangeBase (IntRange / FloatRange)
+  - range-step/int-reject-describe: feature_tests_pass_without_feature ['test_feature.py::test_float_range_has_no_step', 'test_feature.py::test_no_step_unchanged']
+  - range-step/int-clamp-snaps-down: feature_tests_pass_without_feature ['test_feature.py::test_float_range_has_no_step', 'test_feature.py::test_no_step_unchanged']
+  - range-step/int-and-float-reject: feature_tests_pass_without_feature ['test_feature.py::test_no_step_unchanged']
+[option-relations] click.core.Option.__init__ + Command.parse_args
+  + click-option-relations-992d0433  F2P=9  mutants killed 18/20
+  + click-option-relations-aa9a64bf  F2P=8  mutants killed 20/22
+  + click-option-relations-7c4b239f  F2P=16  mutants killed 24/26
+[command-aliases] click.core.Command.__init__ + Group.add_command/get_command/resolve_command/format_commands
+  + click-command-aliases-fe278a81  F2P=15  mutants killed 26/30
+  + click-command-aliases-b452a86a  F2P=15  mutants killed 20/22
+  + click-command-aliases-dbf15a79  F2P=15  mutants killed 26/30
+[command-abbreviations] click.core.Group.__init__ + Group.resolve_command
+  + click-command-abbreviations-5c66d0d2  F2P=11  mutants killed 24/25
+  + click-command-abbreviations-d78b30e5  F2P=11  mutants killed 22/23
+14 task packages -> /workspace/repomint-work/fout/tasks; 3 rejected
+
+real	3m37.273s
+user	3m21.278s
+sys	0m16.661s

@@ -1,0 +1,17 @@
+[
+ "test_feature.py::test_clamp_does_not_snap",
+ "test_feature.py::test_description_mentions_step",
+ "test_feature.py::test_float_range_has_no_step",
+ "test_feature.py::test_help_shows_step",
+ "test_feature.py::test_multiples_accepted[0]",
+ "test_feature.py::test_multiples_accepted[100]",
+ "test_feature.py::test_multiples_accepted[35]",
+ "test_feature.py::test_multiples_accepted[5]",
+ "test_feature.py::test_no_step_unchanged",
+ "test_feature.py::test_non_positive_step[-5]",
+ "test_feature.py::test_non_positive_step[0]",
+ "test_feature.py::test_origin_is_min",
+ "test_feature.py::test_origin_zero_without_min",
+ "test_feature.py::test_out_of_range_error_takes_precedence",
+ "test_feature.py::test_step_attribute"
+]

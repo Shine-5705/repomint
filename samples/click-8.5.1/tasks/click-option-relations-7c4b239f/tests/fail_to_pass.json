@@ -1,0 +1,18 @@
+[
+ "test_feature.py::test_both_on_command_line_conflict",
+ "test_feature.py::test_callback_not_invoked_on_conflict",
+ "test_feature.py::test_conflict_attribute_stored",
+ "test_feature.py::test_conflict_declared_on_one_side_applies_in_any_order",
+ "test_feature.py::test_default_does_not_satisfy_requirement",
+ "test_feature.py::test_defaults_do_not_conflict",
+ "test_feature.py::test_each_alone_is_fine",
+ "test_feature.py::test_environment_source_conflict",
+ "test_feature.py::test_no_check_during_resilient_parsing",
+ "test_feature.py::test_prompted_value_counts_as_explicit",
+ "test_feature.py::test_requirement_from_environment",
+ "test_feature.py::test_requirement_irrelevant_when_option_absent",
+ "test_feature.py::test_requirement_met",
+ "test_feature.py::test_requirement_missing",
+ "test_feature.py::test_requires_attribute_stored",
+ "test_feature.py::test_unknown_name_raises_value_error"
+]

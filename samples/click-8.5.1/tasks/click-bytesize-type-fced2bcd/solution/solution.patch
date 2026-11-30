@@ -1,0 +1,66 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..4e9a562 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -515,6 +515,49 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return [CompletionItem(c) for c in matched]
+ 
+ 
++class ByteSize(ParamType[int]):
++    """Parse a size such as ``10MB`` into an integer number of bytes.
++
++    Units: powers of 1024 with short suffixes (K, M, G, T, optionally followed by B); whole numbers only; at most 1 GiB. Unit matching is case-insensitive and a single space is allowed
++    between number and unit.
++    """
++
++    name = "byte size"
++    _units: t.ClassVar[dict[str, int]] = {'b': 1, 'k': 1024, 'kb': 1024, 'm': 1048576, 'mb': 1048576, 'g': 1073741824, 'gb': 1073741824, 't': 1099511627776, 'tb': 1099511627776}
++
++    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> int:
++        import math
++        import re
++        from fractions import Fraction
++
++        if isinstance(value, int) and not isinstance(value, bool):
++            return value
++
++        match = re.fullmatch(r"(\d+(?:\.\d+)?)\s*([a-z]*)", str(value).strip().lower())
++        if match is None:
++            self.fail(_("{value!r} is not a valid byte size.").format(value=value), param, ctx)
++        number, unit = match.groups()
++        if not unit:
++            unit = 'b'
++        if "." in number:
++            self.fail(_("{value!r} is not a valid byte size.").format(value=value), param, ctx)
++        if unit not in self._units:
++            
++            self.fail(_("{unit!r} is not a known size unit.").format(unit=unit), param, ctx)
++        value_bytes = Fraction(number) * self._units[unit]
++        
++        result = int(value_bytes)
++        if result > 1073741824:
++            self.fail(
++                _("{value!r} exceeds the maximum of 1073741824 bytes.").format(value=value),
++                param,
++                ctx,
++            )
++        return result
++
++    def __repr__(self) -> str:
++        return "BYTESIZE"
++
+ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 

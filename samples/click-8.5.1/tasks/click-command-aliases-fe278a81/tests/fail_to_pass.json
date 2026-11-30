@@ -1,0 +1,17 @@
+[
+ "test_feature.py::test_add_command_without_aliases_unchanged",
+ "test_feature.py::test_alias_dispatch[l]",
+ "test_feature.py::test_alias_dispatch[list]",
+ "test_feature.py::test_alias_dispatch[ls]",
+ "test_feature.py::test_alias_with_arguments",
+ "test_feature.py::test_attribute_defaults",
+ "test_feature.py::test_conflicting_alias_rejected[aliases0-x]",
+ "test_feature.py::test_conflicting_alias_rejected[aliases1-y]",
+ "test_feature.py::test_conflicting_alias_rejected[aliases2-z]",
+ "test_feature.py::test_get_command_by_alias",
+ "test_feature.py::test_help_shows_aliases_inline",
+ "test_feature.py::test_invoked_name",
+ "test_feature.py::test_name_beats_alias",
+ "test_feature.py::test_suggestions_ignore_aliases",
+ "test_feature.py::test_unaliased_commands_still_work"
+]

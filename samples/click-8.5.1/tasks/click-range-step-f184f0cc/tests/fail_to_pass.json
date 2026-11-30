@@ -1,0 +1,22 @@
+[
+ "test_feature.py::test_clamp_snaps_down[10-10]",
+ "test_feature.py::test_clamp_snaps_down[150-100]",
+ "test_feature.py::test_clamp_snaps_down[7-5]",
+ "test_feature.py::test_clamp_snaps_down[9-5]",
+ "test_feature.py::test_clamp_snaps_down[99-95]",
+ "test_feature.py::test_description_unchanged",
+ "test_feature.py::test_float_range_has_no_step",
+ "test_feature.py::test_multiples_accepted[0]",
+ "test_feature.py::test_multiples_accepted[100]",
+ "test_feature.py::test_multiples_accepted[35]",
+ "test_feature.py::test_multiples_accepted[5]",
+ "test_feature.py::test_no_step_unchanged",
+ "test_feature.py::test_non_positive_step[-5]",
+ "test_feature.py::test_non_positive_step[0]",
+ "test_feature.py::test_origin_is_min",
+ "test_feature.py::test_origin_zero_without_min",
+ "test_feature.py::test_out_of_range_error_takes_precedence",
+ "test_feature.py::test_snap_uses_origin",
+ "test_feature.py::test_step_attribute",
+ "test_feature.py::test_without_clamp_still_errors"
+]

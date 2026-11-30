@@ -1,0 +1,10 @@
+[
+ "test_feature.py::test_default_does_not_satisfy_requirement",
+ "test_feature.py::test_no_check_during_resilient_parsing",
+ "test_feature.py::test_requirement_from_environment",
+ "test_feature.py::test_requirement_irrelevant_when_option_absent",
+ "test_feature.py::test_requirement_met",
+ "test_feature.py::test_requirement_missing",
+ "test_feature.py::test_requires_attribute_stored",
+ "test_feature.py::test_unknown_name_raises_value_error"
+]

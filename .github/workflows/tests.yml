@@ -9,3 +9,21 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -e . pytest
       - run: python -m pytest -q tests
+  factory-smoke:
+    # Regenerates one blueprint from scratch on a fresh click 8.5.1 clone and checks that the
+    # task ids match the committed samples (determinism).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e .
+      - run: scripts/setup_click.sh work/click 8.5.1
+      - run: python -u -m repomint factory --repo work/click --base-ref 8.5.1 --out out_smoke --only command-abbreviations,range-step
+      - name: same task ids as committed samples
+        run: |
+          for t in out_smoke/tasks/*/; do
+            id=$(basename "$t"); test -d "samples/click-8.5.1/tasks/$id" || { echo "missing $id"; exit 1; }
+            diff -r "$t" "samples/click-8.5.1/tasks/$id"
+          done
+      - run: docker build -t repomint . && docker run --rm -v "$PWD/out_docker:/out" repomint --only command-abbreviations --mutants 5

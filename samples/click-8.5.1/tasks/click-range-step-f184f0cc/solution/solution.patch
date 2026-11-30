@@ -1,0 +1,44 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..631f011 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -646,12 +646,16 @@ class _NumberRangeBase(
+         min_open: bool = False,
+         max_open: bool = False,
+         clamp: bool = False,
++        step: _FloatValueT_co | None = None,
+     ) -> None:
+         self.min = min
+         self.max = max
+         self.min_open = min_open
+         self.max_open = max_open
+         self.clamp = clamp
++        if step is not None and not step > 0:
++            raise ValueError("'step' must be greater than 0.")
++        self.step = step
+ 
+     def to_info_dict(self) -> NumberRangeInfoDict[_FloatValueT_co]:
+         return {
+@@ -694,6 +698,22 @@ class _NumberRangeBase(
+                 ctx,
+             )
+ 
++        if self.step is not None:
++            import math
++
++            origin = min if min is not None else 0
++            offset = (rv - origin) / self.step
++            if abs(offset - round(offset)) > 1e-9:
++                if self.clamp:
++                    return origin + math.floor(offset) * self.step  # type: ignore[return-value]
++                self.fail(
++                    _("{value} is not a multiple of {step} counting from {origin}.").format(
++                        value=rv, step=self.step, origin=origin
++                    ),
++                    param,
++                    ctx,
++                )
++
+         return rv
+ 
+     @abc.abstractmethod

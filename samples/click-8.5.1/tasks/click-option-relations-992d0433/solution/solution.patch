@@ -1,0 +1,63 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7fb639a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,11 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            for param in self.get_params(ctx):
++                if isinstance(param, Option):
++                    param.check_relations(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -3001,6 +3006,7 @@ class Option(Parameter):
+         deprecated: bool | str = False,
+         **attrs: t.Any,
+     ) -> None:
++        self.conflicts_with: tuple[str, ...] = tuple(attrs.pop("conflicts_with", None) or ())
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3695,6 +3701,38 @@ class Option(Parameter):
+         return super().process_value(ctx, value)
+ 
+ 
++    def check_relations(self, ctx: Context) -> None:
++        """Enforce ``conflicts_with`` / ``requires`` after all values are parsed.
++
++        Only options whose value was explicitly provided (commandline, environment)
++        take part; defaults never trigger or satisfy a relation.
++        """
++        explicit_sources = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT,)
++
++        def explicit(param: Parameter) -> bool:
++            return (
++                param.name is not None
++                and ctx.get_parameter_source(param.name) in explicit_sources
++            )
++
++        def lookup(name: str) -> Parameter:
++            for param in ctx.command.get_params(ctx):
++                if param.name == name:
++                    return param
++            raise ValueError(f"Option {self.opts[0]!r} refers to unknown parameter {name!r}.")
++
++        if not explicit(self):
++            return
++        for other_name in self.conflicts_with:
++            other = lookup(other_name)
++            if explicit(other):
++                raise UsageError(
++                    _("Option {name!r} cannot be used together with {other!r}.").format(
++                        name=self.opts[0], other=other.opts[0]
++                    ),
++                    ctx=ctx,
++                )
++
+ class Argument(Parameter):
+     """Arguments are positional parameters to a command.  They generally
+     provide fewer features than options but can have infinite ``nargs``

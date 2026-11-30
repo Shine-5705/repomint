@@ -1,7 +1,7 @@
 [project]
 name = "repomint"
-version = "0.1.0"
-description = "Mint validated, reproducible SWE-style coding tasks from real repositories."
+version = "0.2.0"
+description = "Feature-development task factory: validated Harbor 0.25 task packages from a real repository commit."
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Shine Gupta"}]
@@ -18,5 +18,5 @@ repomint = "repomint.cli:main"
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ["repomint", "repomint.strategies"]
+[tool.setuptools.packages.find]
+include = ["repomint*"]

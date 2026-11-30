@@ -1,0 +1,35 @@
+name: harbor-validate
+# Builds every generated task container and runs Harbor's nop and oracle agents.
+# Expected: nop -> reward 0.0 (feature absent), oracle -> reward 1.0 (reference solution).
+on:
+  push:
+    paths: ["samples/**", ".github/workflows/harbor.yml", "scripts/check_harbor_rewards.py"]
+  workflow_dispatch:
+jobs:
+  harbor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install "harbor==0.25.*"
+      - name: lint
+        run: |
+          for t in samples/click-8.5.1/tasks/*/; do harbor lint "$t"; done
+        continue-on-error: true
+      - name: nop agent (expect reward 0.0)
+        run: harbor run -p samples/click-8.5.1/tasks -a nop -k 1 -n 4 -o jobs/nop -y -q
+      - name: oracle agent (expect reward 1.0)
+        run: harbor run -p samples/click-8.5.1/tasks -a oracle -k 1 -n 4 -o jobs/oracle -y -q
+      - name: check rewards
+        run: |
+          python scripts/check_harbor_rewards.py jobs/nop 0.0 nop_summary.json
+          python scripts/check_harbor_rewards.py jobs/oracle 1.0 oracle_summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harbor-jobs
+          path: |
+            jobs/
+            *_summary.json
