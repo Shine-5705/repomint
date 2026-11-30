@@ -1,76 +1,31 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RepoMint — validated coding tasks, minted from real repositories</title>
-<meta name="description" content="RepoMint turns real open-source repositories into SWE-style coding tasks with requirements, reference solutions and tests, each one passed through fail-to-pass, determinism and leakage gates.">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header class="top">
-  <div class="wrap row">
-    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>RepoMint</a>
-    <nav>
-      <a href="#how">How it works</a>
-      <a href="#gates">Validation</a>
-      <a href="#variation">Variation</a>
-      <a href="#tasks">Browse tasks</a>
-      <a class="gh" href="https://github.com/Shine-5705/repomint">GitHub</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-<section class="hero wrap">
-  <p class="eyebrow">Coding Task Factory</p>
-  <h1>Coding tasks you can trust, minted from real code.</h1>
-  <p class="lede">RepoMint reads an existing repository, proposes candidate tasks, and keeps only the ones that survive its gates: the target tests must fail before the fix and pass after it, every run must give the same result, the issue text must not give away the answer, and no other test may break. Every number on this page was produced by the run whose fingerprint is shown below.</p>
-  <div class="stats" id="stats"></div>
-  <p class="fineprint" id="fingerprint"></p>
-</section>
-
-<section id="how" class="wrap section">
-  <h2>How it works</h2>
-  <div class="grid3">
-    <div class="card"><span class="step">01</span><h3>Map</h3><p>Run the project's own test-suite three times to find stable tests and drop flaky ones, then map every source line to the tests that execute it with coverage.py dynamic contexts.</p></div>
-    <div class="card"><span class="step">02</span><h3>Propose</h3><p>Three strategies: <b>feature removal</b> (re-implement a covered function), <b>bug injection</b> (one small semantic defect via AST mutation), and <b>commit replay</b> (undo the source half of a real historical commit, so the change has to be landed again from its human-written message).</p></div>
-    <div class="card"><span class="step">03</span><h3>Prove</h3><p>Each candidate is run against the suite in its broken state, twice, plus a check that applying the reference solution restores the passing tests. Only then is the issue text written, checked for leakage, and exported as a SWE-bench-compatible record with a grader.</p></div>
-  </div>
-</section>
-
-<section id="gates" class="wrap section">
-  <h2>Validation funnel</h2>
-  <p class="sub">Candidates proposed versus accepted, per repository, with the reason each rejected candidate failed.</p>
-  <div id="funnel" class="tablewrap"></div>
-  <div id="selfcheck" class="callout"></div>
-</section>
-
-<section id="variation" class="wrap section">
-  <h2>Variation</h2>
-  <p class="sub">The tasks span repositories, strategies, defect types, how much location hint the issue gives, and heuristic difficulty.</p>
-  <div class="grid4" id="dists"></div>
-  <div id="varmetrics" class="kv"></div>
-</section>
-
-<section id="tasks" class="wrap section">
-  <h2>Browse tasks</h2>
-  <div class="filters">
-    <select id="f-repo"><option value="">All repositories</option></select>
-    <select id="f-kind"><option value="">All strategies</option><option>removal</option><option>mutation</option><option>history</option></select>
-    <select id="f-tier"><option value="">All tiers</option><option>easy</option><option>medium</option><option>hard</option></select>
-    <input id="f-q" type="search" placeholder="Search symbol or text">
-  </div>
-  <div class="browser">
-    <ul id="list" class="list"></ul>
-    <article id="detail" class="detail"><p class="muted">Select a task.</p></article>
-  </div>
-</section>
-</main>
-
-<footer class="wrap foot">
-  <p>RepoMint is MIT-licensed. Tasks are derived from third-party repositories under their own licenses (shown on each task); upstream code is not modified or redistributed beyond the patches needed to define a task. Built by Shine Gupta (TheAdaply).</p>
-</footer>
-<script src="app.js"></script>
-</body>
-</html>
+<!doctype html><html><head><meta charset=utf-8><title>RepoMint — click feature task factory</title>
+<style>body{font-family:Inter,system-ui,sans-serif;max-width:1150px;margin:2rem auto;padding:0 1rem;color:#0f1016}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #dde3ea;padding:5px 7px;text-align:left}th{background:#1f5fad;color:#fff}
+.k{display:inline-block;background:#eef2f7;padding:12px 18px;margin:4px;border-radius:6px}.k b{font-size:26px;color:#1f5fad;display:block}</style></head><body>
+<h1>RepoMint — feature-development task factory for pallets/click</h1>
+<p>Base: click 8.5.1 <code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code> (unmodified). Innodata AI Hackathon, Track 1. Every number below comes from
+<a href="https://github.com/Shine-5705/repomint/blob/master/samples/click-8.5.1/factory_report.json">factory_report.json</a> and
+<a href="https://github.com/Shine-5705/repomint/actions/runs/46371292058">Harbor CI run 46371292058</a>.</p>
+<div><span class=k><b>17</b>Harbor 0.25 tasks</span><span class=k><b>6</b>blueprints</span><span class=k><b>17/17</b>nop reward 0.0 (Docker)</span>
+<span class=k><b>17/17</b>oracle reward 1.0 (Docker)</span><span class=k><b>399/438</b>mutants killed (91.1%)</span><span class=k><b>2,410</b>regression tests per task</span></div>
+<h2>Tasks</h2><table><tr><th>task</th><th>family</th><th>variant</th><th>behaviour axes</th><th>F2P</th><th>P2P</th><th>nop</th><th>oracle</th><th>mutants</th></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-duration-type-e4159636'>click-duration-type-e4159636</a></td><td>new parameter type: quantity parsing</td><td>smhd-compound-bare-s</td><td>units=smhd, compound=True, bare_number_unit=s, fractions=False, upper_bound=False</td><td>27</td><td>2410</td><td>0.0</td><td>1.0</td><td>29/30</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-duration-type-c8d6d45a'>click-duration-type-c8d6d45a</a></td><td>new parameter type: quantity parsing</td><td>ms-h-single-unit-required-frac</td><td>units=ms-h, compound=False, bare_number_unit=rejected, fractions=True, upper_bound=False</td><td>29</td><td>2410</td><td>0.0</td><td>1.0</td><td>27/30</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-duration-type-d069d941'>click-duration-type-d069d941</a></td><td>new parameter type: quantity parsing</td><td>smhdw-compound-bare-m-max</td><td>units=smhdw, compound=True, bare_number_unit=m, fractions=False, upper_bound=True</td><td>28</td><td>2410</td><td>0.0</td><td>1.0</td><td>28/30</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-bytesize-type-b2749b0a'>click-bytesize-type-b2749b0a</a></td><td>new parameter type: quantity parsing</td><td>si-and-iec-whole</td><td>unit_system=si, bare_number=True, fractions=whole, upper_bound=False, binary_units_rejected=False</td><td>25</td><td>2410</td><td>0.0</td><td>1.0</td><td>26/30</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-bytesize-type-fced2bcd'>click-bytesize-type-fced2bcd</a></td><td>new parameter type: quantity parsing</td><td>binary-short-max</td><td>unit_system=binary, bare_number=True, fractions=none, upper_bound=True, binary_units_rejected=False</td><td>25</td><td>2410</td><td>0.0</td><td>1.0</td><td>25/30</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-bytesize-type-2b142042'>click-bytesize-type-2b142042</a></td><td>new parameter type: quantity parsing</td><td>si-only-floor</td><td>unit_system=si, bare_number=False, fractions=floor, upper_bound=False, binary_units_rejected=True</td><td>25</td><td>2410</td><td>0.0</td><td>1.0</td><td>27/30</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-range-step-a5755f20'>click-range-step-a5755f20</a></td><td>rule change in an existing type: numeric ranges</td><td>int-reject-describe</td><td>types=IntRange, clamp_snaps_to_step=False, step_in_range_description=True</td><td>15</td><td>2410</td><td>0.0</td><td>1.0</td><td>19/20</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-range-step-f184f0cc'>click-range-step-f184f0cc</a></td><td>rule change in an existing type: numeric ranges</td><td>int-clamp-snaps-down</td><td>types=IntRange, clamp_snaps_to_step=True, step_in_range_description=False</td><td>20</td><td>2410</td><td>0.0</td><td>1.0</td><td>19/20</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-range-step-0108da9c'>click-range-step-0108da9c</a></td><td>rule change in an existing type: numeric ranges</td><td>int-and-float-reject</td><td>types=IntRange+FloatRange, clamp_snaps_to_step=False, step_in_range_description=True</td><td>21</td><td>2410</td><td>0.0</td><td>1.0</td><td>19/20</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-option-relations-992d0433'>click-option-relations-992d0433</a></td><td>parser interaction: cross-option constraints</td><td>conflicts-cli-and-env</td><td>conflicts_with=True, requires=False, explicit_sources=commandline+environment</td><td>9</td><td>2410</td><td>0.0</td><td>1.0</td><td>18/20</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-option-relations-aa9a64bf'>click-option-relations-aa9a64bf</a></td><td>parser interaction: cross-option constraints</td><td>requires-cli-only</td><td>conflicts_with=False, requires=True, explicit_sources=commandline</td><td>8</td><td>2410</td><td>0.0</td><td>1.0</td><td>20/22</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-option-relations-7c4b239f'>click-option-relations-7c4b239f</a></td><td>parser interaction: cross-option constraints</td><td>both-cli-env-prompt</td><td>conflicts_with=True, requires=True, explicit_sources=commandline+environment+prompt</td><td>16</td><td>2410</td><td>0.0</td><td>1.0</td><td>24/26</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-command-aliases-fe278a81'>click-command-aliases-fe278a81</a></td><td>dispatch: subcommand resolution</td><td>shown-in-help-canonical-name</td><td>help_display=inline, invoked_name=canonical, suggest_aliases_on_typo=False</td><td>15</td><td>2410</td><td>0.0</td><td>1.0</td><td>26/30</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-command-aliases-b452a86a'>click-command-aliases-b452a86a</a></td><td>dispatch: subcommand resolution</td><td>hidden-in-help-suggested</td><td>help_display=hidden, invoked_name=as typed, suggest_aliases_on_typo=True</td><td>15</td><td>2410</td><td>0.0</td><td>1.0</td><td>20/22</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-command-aliases-dbf15a79'>click-command-aliases-dbf15a79</a></td><td>dispatch: subcommand resolution</td><td>separate-column-canonical-suggested</td><td>help_display=suffix, invoked_name=canonical, suggest_aliases_on_typo=True</td><td>15</td><td>2410</td><td>0.0</td><td>1.0</td><td>26/30</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-command-abbreviations-5c66d0d2'>click-command-abbreviations-5c66d0d2</a></td><td>dispatch: subcommand resolution</td><td>any-prefix-hidden-excluded</td><td>min_prefix=1, hidden_commands_abbreviable=False</td><td>11</td><td>2410</td><td>0.0</td><td>1.0</td><td>24/25</td></tr>
+<tr><td><a href='https://github.com/Shine-5705/repomint/tree/master/samples/click-8.5.1/tasks/click-command-abbreviations-d78b30e5'>click-command-abbreviations-d78b30e5</a></td><td>dispatch: subcommand resolution</td><td>min3-prefix-hidden-included</td><td>min_prefix=3, hidden_commands_abbreviable=True</td><td>11</td><td>2410</td><td>0.0</td><td>1.0</td><td>22/23</td></tr>
+</table>
+<p>Code and docs: <a href="https://github.com/Shine-5705/repomint">github.com/Shine-5705/repomint</a> ·
+<a href="https://github.com/Shine-5705/repomint/blob/master/docs/TECHNICAL_REPORT.md">technical report</a></p></body></html>

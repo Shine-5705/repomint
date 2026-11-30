@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoMint — validated coding tasks, minted from real repositories</title>
+<meta name="description" content="RepoMint turns real open-source repositories into SWE-style coding tasks with requirements, reference solutions and tests, each one passed through fail-to-pass, determinism and leakage gates.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>RepoMint</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#gates">Validation</a>
+      <a href="#variation">Variation</a>
+      <a href="#tasks">Browse tasks</a>
+      <a class="gh" href="https://github.com/Shine-5705/repomint">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="eyebrow">Coding Task Factory</p>
+  <h1>Coding tasks you can trust, minted from real code.</h1>
+  <p class="lede">RepoMint reads an existing repository, proposes candidate tasks, and keeps only the ones that survive its gates: the target tests must fail before the fix and pass after it, every run must give the same result, the issue text must not give away the answer, and no other test may break. Every number on this page was produced by the run whose fingerprint is shown below.</p>
+  <div class="stats" id="stats"></div>
+  <p class="fineprint" id="fingerprint"></p>
+</section>
+
+<section id="how" class="wrap section">
+  <h2>How it works</h2>
+  <div class="grid3">
+    <div class="card"><span class="step">01</span><h3>Map</h3><p>Run the project's own test-suite three times to find stable tests and drop flaky ones, then map every source line to the tests that execute it with coverage.py dynamic contexts.</p></div>
+    <div class="card"><span class="step">02</span><h3>Propose</h3><p>Three strategies: <b>feature removal</b> (re-implement a covered function), <b>bug injection</b> (one small semantic defect via AST mutation), and <b>commit replay</b> (undo the source half of a real historical commit, so the change has to be landed again from its human-written message).</p></div>
+    <div class="card"><span class="step">03</span><h3>Prove</h3><p>Each candidate is run against the suite in its broken state, twice, plus a check that applying the reference solution restores the passing tests. Only then is the issue text written, checked for leakage, and exported as a SWE-bench-compatible record with a grader.</p></div>
+  </div>
+</section>
+
+<section id="gates" class="wrap section">
+  <h2>Validation funnel</h2>
+  <p class="sub">Candidates proposed versus accepted, per repository, with the reason each rejected candidate failed.</p>
+  <div id="funnel" class="tablewrap"></div>
+  <div id="selfcheck" class="callout"></div>
+</section>
+
+<section id="variation" class="wrap section">
+  <h2>Variation</h2>
+  <p class="sub">The tasks span repositories, strategies, defect types, how much location hint the issue gives, and heuristic difficulty.</p>
+  <div class="grid4" id="dists"></div>
+  <div id="varmetrics" class="kv"></div>
+</section>
+
+<section id="tasks" class="wrap section">
+  <h2>Browse tasks</h2>
+  <div class="filters">
+    <select id="f-repo"><option value="">All repositories</option></select>
+    <select id="f-kind"><option value="">All strategies</option><option>removal</option><option>mutation</option><option>history</option></select>
+    <select id="f-tier"><option value="">All tiers</option><option>easy</option><option>medium</option><option>hard</option></select>
+    <input id="f-q" type="search" placeholder="Search symbol or text">
+  </div>
+  <div class="browser">
+    <ul id="list" class="list"></ul>
+    <article id="detail" class="detail"><p class="muted">Select a task.</p></article>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>RepoMint is MIT-licensed. Tasks are derived from third-party repositories under their own licenses (shown on each task); upstream code is not modified or redistributed beyond the patches needed to define a task. Built by Shine Gupta (TheAdaply).</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
