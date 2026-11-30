@@ -157,6 +157,9 @@ Adding a feature family means writing one `Blueprint` subclass in
   task in `factory_report.json` (mostly error-message string mutants and equivalent off-by-one
   mutants).
 * Difficulty labels are heuristics, not calibrated against real solver pass rates.
+* `pass_to_pass` is measured in the generation environment. On a host with `less` installed, 24 more
+  pager tests pass (2,434 vs 2,410), so use the Docker image (same base as the task image) for
+  canonical output; CI checks both.
 * 49 click tests do not pass in the generation environment (24 pager tests need `less`, Windows-only
   tests, `test_group_chaining`); they are excluded from `pass_to_pass` and listed in the report.
 

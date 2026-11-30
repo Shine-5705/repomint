@@ -20,10 +20,15 @@ jobs:
       - run: pip install -e .
       - run: scripts/setup_click.sh work/click 8.5.1
       - run: python -u -m repomint factory --repo work/click --base-ref 8.5.1 --out out_smoke --only command-abbreviations,range-step
-      - name: same task ids as committed samples
+      - name: same tasks as committed samples (host; pass_to_pass may differ by host tools)
+        # e.g. the runner has `less`, so 24 pager tests pass here but not in python:3.12-slim
         run: |
           for t in out_smoke/tasks/*/; do
             id=$(basename "$t"); test -d "samples/click-8.5.1/tasks/$id" || { echo "missing $id"; exit 1; }
-            diff -r "$t" "samples/click-8.5.1/tasks/$id"
+            diff -r -x pass_to_pass.json -x task.toml "$t" "samples/click-8.5.1/tasks/$id"
           done
-      - run: docker build -t repomint . && docker run --rm -v "$PWD/out_docker:/out" repomint --only command-abbreviations --mutants 5
+      - name: byte-identical tasks when generated inside the task base image (Docker)
+        run: |
+          docker build -t repomint .
+          docker run --rm -v "$PWD/out_docker:/out" repomint --only command-abbreviations,range-step --mutants 5
+          for t in out_docker/tasks/*/; do diff -r "$t" "samples/click-8.5.1/tasks/$(basename "$t")"; done
