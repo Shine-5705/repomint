@@ -14,10 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install "harbor==0.25.*"
-      - name: lint
-        run: |
-          for t in samples/click-8.5.1/tasks/*/; do harbor lint "$t"; done
-        continue-on-error: true
+      - name: lint (all rules, must be clean)
+        run: harbor lint --select ALL samples/click-8.5.1/tasks/*/
       - name: nop agent (expect reward 0.0)
         run: harbor run -p samples/click-8.5.1/tasks -a nop -k 1 -n 4 -o jobs/nop -y -q
       - name: oracle agent (expect reward 1.0)
