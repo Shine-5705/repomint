@@ -6,7 +6,10 @@ RepoMint reads a local clone of **pallets/click at release 8.5.1**
 **Harbor 0.25.x** package with requirements, a reference implementation, hidden feature tests,
 the existing regression suite and a Dockerfile that rebuilds the untouched base commit.
 
-Built for the Innodata AI Hackathon, Track 1 *Coding Task Factory*.
+Built for the Innodata AI Hackathon, Track 1 *Coding Task Factory* (team TheAdaply). Results page:
+<https://shine-5705.github.io/repomint/> · technical report: [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md) ·
+deck: [`pitch/RepoMint_Innodata_Track1_DRAFT.pdf`](pitch/RepoMint_Innodata_Track1_DRAFT.pdf) · 2:35 demo video:
+[`pitch/video/RepoMint_demo.mp4`](pitch/video/RepoMint_demo.mp4).
 
 * No bug-fix tasks and no modified starting repository: every task asks for **new behaviour** on
   the real, unmodified release commit. None of the generated features exists in click 8.5.1 or on
@@ -211,5 +214,6 @@ repomint/factory/          the Track 1 factory (pipeline.py, harbor.py, mutate.p
 samples/click-8.5.1/       27 generated packages + factory_report.json + logs
 scripts/                   setup_click.sh, simulate_harbor.py, check_harbor_rewards.py, factory_table.py, diversity.py
 .github/workflows/         unit tests + factory determinism smoke test; Harbor nop/oracle in Docker
+pitch/                     deck (+ builder), submission texts, demo video (+ renderer)
 legacy/                    the earlier SWE-style prototype (bug injection; out of scope for Track 1)
 ```
