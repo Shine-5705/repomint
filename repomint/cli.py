@@ -86,7 +86,9 @@ def cmd_site(a):
 
 def cmd_factory(a):
     from .factory.pipeline import Factory, Repo
-    repo = Repo(Path(a.repo), a.repo_url, a.python or str(Path(a.repo) / ".rmvenv/bin/python"), a.base_ref)
+    root = Path(a.repo).resolve()
+    repo = Repo(root, a.repo_url, str(Path(a.python).absolute()) if a.python else str(root / ".rmvenv/bin/python"),
+                a.base_ref)
     f = Factory(repo, Path(a.out), seed=a.seed, mutant_limit=a.mutants)
     rep = f.run(only=a.only.split(",") if a.only else None)
     print(f"{len(rep.tasks)} task packages -> {Path(a.out) / 'tasks'}; {len(rep.rejected)} rejected")
