@@ -241,7 +241,7 @@ box(s, 5.2, 1.5, 4.4, 3.6, [
     "1. click.Group accepts allow_abbreviations (default False).",
     "2. A token of at least 1 character that is a prefix of exactly one command selects it; option-like "
     "tokens never do.",
-    "3. Hidden commands are not candidates.",
+    "3. Hidden commands are not candidates; prefix matching is case-sensitive.",
     "5. Ambiguous prefix -> usage error, exit 2: Ambiguous command 'sta': could be start, status.",
     ("Reward", True),
     f"0.0 if any of the {P2P:,} regression tests fails; otherwise the share of the feature tests that pass.",
